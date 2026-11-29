@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <style>
 /* =========================================================
-   WordRack v1.0.2 — Theme Variables & Solid Opaque Surfaces
+   WordRack v1.0.3 — Theme Variables & Solid Opaque Surfaces
    ========================================================= */
 :root {
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -1253,7 +1253,7 @@ html, body {
         <button id="menuBtnAppearance" class="menu-item"><span>🎨 Appearance</span><span>›</span></button>
         <button id="menuBtnInstall" class="menu-item"><span>📲 Install App</span><span>›</span></button>
       </div>
-      <div class="menu-footer-ver">WordRack v1.0.2 · Offline UK English Dictionary (<span id="dictCountLabel">48,625</span> words)</div>
+      <div class="menu-footer-ver">WordRack v1.0.3 · Offline UK English Dictionary (<span id="dictCountLabel">48,625</span> words)</div>
     </div>
   </div>
 </div>
@@ -1593,7 +1593,7 @@ html, body {
 (() => {
 'use strict';
 
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const BOARD_SIZE = 15;
 const RACK_SIZE = 7;
 const BINGO_BONUS = 50;
@@ -1680,20 +1680,53 @@ const SFX = (() => {
     osc.connect(g); g.connect(c.destination);
     osc.start(now); osc.stop(now + dur + 0.02);
   }
+  let iosHapticLabel = null;
+  function triggerIosSwitchHaptic() {
+    try {
+      if (!iosHapticLabel) {
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.setAttribute('switch', '');
+        inp.id = 'wrIosHaptic';
+        inp.tabIndex = -1;
+        inp.setAttribute('aria-hidden', 'true');
+        inp.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+        const lbl = document.createElement('label');
+        lbl.htmlFor = 'wrIosHaptic';
+        lbl.setAttribute('aria-hidden', 'true');
+        lbl.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+        document.body.appendChild(inp);
+        document.body.appendChild(lbl);
+        iosHapticLabel = lbl;
+      }
+      iosHapticLabel.click();
+      return true;
+    } catch { return false; }
+  }
   function vib(pattern) {
-    if (!prefs.haptics) return;
-    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch {}
+    if (!prefs.haptics) return false;
+    try {
+      if (typeof navigator.vibrate === 'function') {
+        return Boolean(navigator.vibrate(pattern));
+      }
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+        return triggerIosSwitchHaptic();
+      }
+    } catch {}
+    return false;
   }
   return {
-    tap() { tone(520, 0.055, 'triangle', 0.12); vib(8); },
-    place() { tone(310, 0.075, 'sine', 0.16); tone(620, 0.05, 'triangle', 0.08, 0.015); vib(14); },
-    recall() { tone(260, 0.07, 'triangle', 0.10); vib(8); },
-    shuffle() { for (let i = 0; i < 4; i++) tone(320 + i * 70, 0.04, 'triangle', 0.07, i * 0.035); vib([8, 25, 8]); },
-    wordValid() { tone(523.25, 0.11, 'triangle', 0.14, 0); tone(659.25, 0.13, 'triangle', 0.14, 0.07); tone(783.99, 0.18, 'triangle', 0.14, 0.14); vib([15, 30, 20]); },
-    bingo() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.16, i * 0.075)); vib([25, 30, 25, 30, 45]); },
-    error() { tone(190, 0.16, 'sawtooth', 0.10); vib([25, 25, 25]); },
-    tick() { tone(880, 0.04, 'sine', 0.07); },
-    win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'triangle', 0.16, i * 0.10)); vib([30, 40, 50]); }
+    tap() { tone(520, 0.055, 'triangle', 0.12); vib(24); },
+    pickup() { tone(420, 0.045, 'triangle', 0.09); vib(24); },
+    place() { tone(310, 0.075, 'sine', 0.16); tone(620, 0.05, 'triangle', 0.08, 0.015); vib(38); },
+    recall() { tone(260, 0.07, 'triangle', 0.10); vib(22); },
+    shuffle() { for (let i = 0; i < 4; i++) tone(320 + i * 70, 0.04, 'triangle', 0.07, i * 0.035); vib([24, 38, 24, 38, 30]); },
+    wordValid() { tone(523.25, 0.11, 'triangle', 0.14, 0); tone(659.25, 0.13, 'triangle', 0.14, 0.07); tone(783.99, 0.18, 'triangle', 0.14, 0.14); vib([35, 45, 55]); },
+    bingo() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.16, i * 0.075)); vib([45, 40, 45, 40, 90]); },
+    error() { tone(190, 0.16, 'sawtooth', 0.10); vib([50, 40, 50]); },
+    tick() { tone(880, 0.04, 'sine', 0.07); vib(20); },
+    win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'triangle', 0.16, i * 0.10)); vib([50, 45, 50, 45, 110]); },
+    hapticTest() { return vib([40, 50, 40]); }
   };
 })();
 
@@ -3147,6 +3180,7 @@ window.addEventListener('pointermove', (e) => {
   if (dragState && e.pointerId === dragState.pointerId) {
     if (!dragState.dragging && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 10) {
       dragState.dragging = true;
+      SFX.pickup();
       const ghost = $('dragGhost');
       const ch = dragState.tile.isBlank ? (dragState.tile.assignedLetter || '★') : dragState.tile.letter;
       ghost.innerHTML = `<div class="rack-tile${dragState.tile.isBlank ? ' is-blank' : ''}"><span class="t-letter">${ch}</span><span class="t-pts">${dragState.tile.isBlank ? '0' : dragState.tile.points}</span></div>`;
@@ -3606,7 +3640,17 @@ function wireEvents() {
   $('btnUndo').onclick = performUndo;
   $('btnRules').onclick = () => openModalById('rulesModal');
   $('btnSound').onclick = () => { prefs.sound = !prefs.sound; savePrefs(); applyPrefs(); if (prefs.sound) SFX.tap(); };
-  $('btnHaptics').onclick = () => { prefs.haptics = !prefs.haptics; savePrefs(); applyPrefs(); if (prefs.haptics) SFX.tap(); };
+  $('btnHaptics').onclick = () => {
+    prefs.haptics = !prefs.haptics;
+    savePrefs();
+    applyPrefs();
+    if (prefs.haptics) {
+      const ok = SFX.hapticTest();
+      showToast(ok ? 'Haptics ON' : 'Haptics ON (not supported by this browser)');
+    } else {
+      showToast('Haptics OFF');
+    }
+  };
   $('btnOverrideTurn').onclick = () => { if (state && isOnline() && SyncLayer.getInfo().isHost) executePassForSeat(state.activePlayerIndex, 'passed (host override)'); };
 
   $('btnRecall').onclick = () => { if (!tentative.length) return; tentative = []; selectedRackTileId = null; cursor = null; SFX.recall(); renderBoard(); renderRackAndActions(); };
