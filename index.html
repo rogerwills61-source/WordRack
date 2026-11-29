@@ -1,0 +1,3744 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-mode="dark" data-palette="oak-sage" data-tile-style="maple">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e3e34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WordRack">
+<title>WordRack — UK Crossword Tile Game</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   WordRack v1.0.0 — Theme Variables & Solid Opaque Surfaces
+   ========================================================= */
+:root {
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --hud-h: 50px;
+  --status-h: 28px;
+  --rack-h: 112px;
+
+  /* Default: Dark + Classic Oak & Sage */
+  --bg-app: #14251f;
+  --bg-surface: #1b312a;
+  --bg-surface-2: #223d34;
+  --bg-header: #162923;
+  --bg-modal: #1a2f28;
+  --border-subtle: #2f5146;
+  --border-strong: #467364;
+  --text-main: #f2f5f2;
+  --text-muted: #a6bdb4;
+  --accent: #d9a441;
+  --accent-text: #181d1a;
+  --accent-2: #3da884;
+  --danger: #d9534f;
+  --danger-bg: #3e1d1e;
+  --success: #34b37e;
+  --success-bg: #173c2d;
+  --warn: #e09f3e;
+
+  /* Board Palette */
+  --board-frame: #3a2718;
+  --board-grid: #1c352d;
+  --cell-bg: #26483d;
+  --cell-border: #1b342b;
+  --cell-text: #c2d6ce;
+  --bonus-2l-bg: #2b5d7a;
+  --bonus-2l-fg: #e2f3fc;
+  --bonus-3l-bg: #1f4082;
+  --bonus-3l-fg: #e4eeff;
+  --bonus-2w-bg: #8f4758;
+  --bonus-2w-fg: #ffeef2;
+  --bonus-3w-bg: #9c2f34;
+  --bonus-3w-fg: #ffecec;
+  --bonus-star-bg: #9c5b2f;
+  --bonus-star-fg: #fff4df;
+
+  /* Tile Style: Warm Maple */
+  --tile-bg-top: #fbf1da;
+  --tile-bg-bot: #ebd3a2;
+  --tile-bevel: #b98f53;
+  --tile-fg: #1f2421;
+  --tile-pts: #6f421f;
+  --tile-blank-fg: #1d6f5c;
+  --tile-tentative-ring: #f2b749;
+  --tile-last-ring: #4cd4a3;
+  --rack-wood-top: #5e3d24;
+  --rack-wood-bot: #3d2614;
+  --rack-wood-lip: #7a5233;
+}
+
+/* Light Mode Overrides */
+html[data-mode="light"] {
+  --bg-app: #eef1ec;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f4f6f2;
+  --bg-header: #ffffff;
+  --bg-modal: #ffffff;
+  --border-subtle: #d3dcd6;
+  --border-strong: #9fb3a8;
+  --text-main: #1b2722;
+  --text-muted: #52675e;
+  --accent: #b87c1e;
+  --accent-text: #ffffff;
+  --accent-2: #1f8060;
+  --danger: #c63632;
+  --danger-bg: #fcebea;
+  --success: #1d8a5b;
+  --success-bg: #e7f6ef;
+  --warn: #c47e18;
+  --board-frame: #6b492c;
+  --board-grid: #c2cfc8;
+  --cell-bg: #dde6e0;
+  --cell-border: #c1cec6;
+  --cell-text: #455e53;
+  --bonus-2l-bg: #b8ddf0;
+  --bonus-2l-fg: #143f59;
+  --bonus-3l-bg: #4b79c9;
+  --bonus-3l-fg: #ffffff;
+  --bonus-2w-bg: #eab8c2;
+  --bonus-2w-fg: #6b1d2e;
+  --bonus-3w-bg: #c94646;
+  --bonus-3w-fg: #ffffff;
+  --bonus-star-bg: #dfa05a;
+  --bonus-star-fg: #3e2006;
+}
+
+/* Palette 2: Midnight Slate & Amber */
+html[data-palette="midnight-amber"] {
+  --bg-app: #121722;
+  --bg-surface: #1a2232;
+  --bg-surface-2: #222c40;
+  --bg-header: #151c29;
+  --bg-modal: #192131;
+  --border-subtle: #2e3b54;
+  --border-strong: #495d82;
+  --accent: #f0a830;
+  --accent-text: #161a22;
+  --accent-2: #48a9e6;
+  --board-frame: #273247;
+  --board-grid: #151c2b;
+  --cell-bg: #222d42;
+  --cell-border: #182133;
+  --bonus-2l-bg: #245b7d;
+  --bonus-3l-bg: #1f489e;
+  --bonus-2w-bg: #7a4b2a;
+  --bonus-3w-bg: #a3382c;
+  --bonus-star-bg: #b87b1e;
+  --rack-wood-top: #313d54;
+  --rack-wood-bot: #1f2738;
+  --rack-wood-lip: #495978;
+}
+html[data-mode="light"][data-palette="midnight-amber"] {
+  --bg-app: #edf0f5;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f3f5fa;
+  --bg-header: #ffffff;
+  --bg-modal: #ffffff;
+  --border-subtle: #cfd6e3;
+  --border-strong: #9aa7bf;
+  --text-main: #18202e;
+  --text-muted: #505e75;
+  --accent: #c77b12;
+  --board-frame: #364561;
+  --board-grid: #c2cbdc;
+  --cell-bg: #e1e6f0;
+  --cell-border: #c5cedf;
+  --bonus-2l-bg: #b8dcf2;
+  --bonus-2l-fg: #103b57;
+  --bonus-3l-bg: #3b6cc4;
+  --bonus-3l-fg: #ffffff;
+  --bonus-2w-bg: #f0cfa0;
+  --bonus-2w-fg: #5e3406;
+  --bonus-3w-bg: #c9473a;
+  --bonus-3w-fg: #ffffff;
+  --bonus-star-bg: #e3a744;
+  --bonus-star-fg: #3b2202;
+}
+
+/* Palette 3: Botanical Linen */
+html[data-palette="botanical-linen"] {
+  --bg-app: #1f211c;
+  --bg-surface: #2a2d26;
+  --bg-surface-2: #343830;
+  --bg-header: #232620;
+  --bg-modal: #292c25;
+  --border-subtle: #444a3d;
+  --border-strong: #646e5b;
+  --accent: #c98f53;
+  --accent-text: #1c1a16;
+  --accent-2: #76a67e;
+  --board-frame: #4f3d2d;
+  --board-grid: #272b23;
+  --cell-bg: #363b31;
+  --cell-border: #292d25;
+  --bonus-2l-bg: #406875;
+  --bonus-3l-bg: #2e546b;
+  --bonus-2w-bg: #8c5a4f;
+  --bonus-3w-bg: #9c4036;
+  --bonus-star-bg: #9e7438;
+  --rack-wood-top: #69503b;
+  --rack-wood-bot: #473627;
+  --rack-wood-lip: #87694f;
+}
+html[data-mode="light"][data-palette="botanical-linen"] {
+  --bg-app: #f4f0e8;
+  --bg-surface: #fcfaf5;
+  --bg-surface-2: #efeae0;
+  --bg-header: #fcfaf5;
+  --bg-modal: #fcfaf5;
+  --border-subtle: #d8d0c1;
+  --border-strong: #b0a48e;
+  --text-main: #29251e;
+  --text-muted: #665e50;
+  --accent: #9c622b;
+  --board-frame: #6d533c;
+  --board-grid: #d4cbb9;
+  --cell-bg: #ebe4d6;
+  --cell-border: #d5cbb8;
+  --bonus-2l-bg: #bfd9de;
+  --bonus-2l-fg: #1d444d;
+  --bonus-3l-bg: #467887;
+  --bonus-3l-fg: #ffffff;
+  --bonus-2w-bg: #e8c2b7;
+  --bonus-2w-fg: #66281c;
+  --bonus-3w-bg: #bf5243;
+  --bonus-3w-fg: #ffffff;
+  --bonus-star-bg: #d9ac66;
+  --bonus-star-fg: #3d2606;
+}
+
+/* Palette 4: High-Contrast Daylight */
+html[data-palette="high-contrast"] {
+  --bg-app: #0f1115;
+  --bg-surface: #181c22;
+  --bg-surface-2: #222730;
+  --bg-header: #12151a;
+  --bg-modal: #181c22;
+  --border-subtle: #3b4250;
+  --border-strong: #677287;
+  --text-main: #ffffff;
+  --text-muted: #c2cad6;
+  --accent: #ffbf00;
+  --accent-text: #111111;
+  --accent-2: #00c48c;
+  --board-frame: #2d333d;
+  --board-grid: #111419;
+  --cell-bg: #232832;
+  --cell-border: #12151b;
+  --bonus-2l-bg: #0077b6;
+  --bonus-2l-fg: #ffffff;
+  --bonus-3l-bg: #023e8a;
+  --bonus-3l-fg: #ffffff;
+  --bonus-2w-bg: #b5179e;
+  --bonus-2w-fg: #ffffff;
+  --bonus-3w-bg: #d00000;
+  --bonus-3w-fg: #ffffff;
+  --bonus-star-bg: #e85d04;
+  --bonus-star-fg: #ffffff;
+  --rack-wood-top: #2f3542;
+  --rack-wood-bot: #1b1f27;
+  --rack-wood-lip: #505a6e;
+}
+html[data-mode="light"][data-palette="high-contrast"] {
+  --bg-app: #f5f5f5;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #ececec;
+  --bg-header: #ffffff;
+  --bg-modal: #ffffff;
+  --border-subtle: #b5b5b5;
+  --border-strong: #555555;
+  --text-main: #000000;
+  --text-muted: #3d3d3d;
+  --accent: #0057b8;
+  --accent-text: #ffffff;
+  --board-frame: #222222;
+  --board-grid: #9e9e9e;
+  --cell-bg: #ffffff;
+  --cell-border: #b0b0b0;
+  --bonus-2l-bg: #90e0ef;
+  --bonus-2l-fg: #002744;
+  --bonus-3l-bg: #00509d;
+  --bonus-3l-fg: #ffffff;
+  --bonus-2w-bg: #ffccd5;
+  --bonus-2w-fg: #590d22;
+  --bonus-3w-bg: #c1121f;
+  --bonus-3w-fg: #ffffff;
+  --bonus-star-bg: #fb8500;
+  --bonus-star-fg: #000000;
+}
+
+/* Tile Style Variations */
+html[data-tile-style="ivory"] {
+  --tile-bg-top: #ffffff;
+  --tile-bg-bot: #eae6dc;
+  --tile-bevel: #b8b2a4;
+  --tile-fg: #181a1c;
+  --tile-pts: #4a535e;
+  --tile-blank-fg: #1864ab;
+}
+html[data-tile-style="ebony"] {
+  --tile-bg-top: #2c3138;
+  --tile-bg-bot: #181b20;
+  --tile-bevel: #0b0d10;
+  --tile-fg: #f5d27a;
+  --tile-pts: #d1a345;
+  --tile-blank-fg: #66e0b8;
+}
+html[data-tile-style="contrast"] {
+  --tile-bg-top: #fff9c4;
+  --tile-bg-bot: #ffe57f;
+  --tile-bevel: #c79a00;
+  --tile-fg: #000000;
+  --tile-pts: #1a1a1a;
+  --tile-blank-fg: #0044cc;
+}
+
+/* Hardened Standalone PWA Install Button Hiding (Codeword v1.0.1) */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay) {
+  #menuBtnInstall { display: none !important; }
+}
+html.pwa-installed #menuBtnInstall { display: none !important; }
+
+/* Base Reset & Viewport Lock */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Main App Layout */
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Top HUD (100% Solid Opaque) */
+#topHud {
+  flex: 0 0 var(--hud-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 40;
+  min-width: 0;
+}
+.hud-btn {
+  flex: 0 0 auto;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.hud-btn:active { transform: scale(0.95); }
+.hud-btn:disabled { opacity: 0.38; pointer-events: none; }
+.hud-btn.active { border-color: var(--accent); color: var(--accent); }
+.hud-btn.icon-only { width: 34px; padding: 0; font-size: 15px; }
+
+#syncPill {
+  max-width: 112px;
+  font-size: 12px;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+.sync-dot.online { background: var(--success); }
+.sync-dot.connecting { background: var(--warn); }
+
+/* Compact Live Score Strip inside HUD */
+#scoreStripBtn {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: pointer;
+}
+#scoreStripBtn::-webkit-scrollbar { display: none; }
+.score-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-surface-2);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.score-chip.active-turn {
+  border-color: var(--accent);
+  background: var(--bg-surface-2);
+  color: var(--accent);
+}
+.score-chip .sc-pts { font-weight: 800; }
+
+#bagBadge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+#timerPill {
+  flex: 0 0 auto;
+  display: none;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+}
+#timerPill.visible { display: inline-flex; align-items: center; gap: 3px; }
+#timerPill.warn { border-color: var(--warn); color: var(--warn); }
+#timerPill.crit { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+/* Board Stage (Zoomable & Pannable 15x15 Workspace) */
+#boardStage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-app);
+  touch-action: none;
+}
+#boardInner {
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--board-frame);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+}
+#boardGrid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  gap: 2px;
+  background: var(--board-grid);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cell-bg);
+  color: var(--cell-text);
+  font-weight: 800;
+  font-size: clamp(7px, 1.8vw, 11px);
+  line-height: 1;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.cell.b-2L { background: var(--bonus-2l-bg); color: var(--bonus-2l-fg); }
+.cell.b-3L { background: var(--bonus-3l-bg); color: var(--bonus-3l-fg); }
+.cell.b-2W { background: var(--bonus-2w-bg); color: var(--bonus-2w-fg); }
+.cell.b-3W { background: var(--bonus-3w-bg); color: var(--bonus-3w-fg); }
+.cell.b-ST { background: var(--bonus-star-bg); color: var(--bonus-star-fg); font-size: clamp(10px, 2.5vw, 15px); }
+.cell.drop-hover { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 4; filter: brightness(1.18); }
+.cell.cursor-active { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 5; }
+.cell .cursor-arrow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 2.8vw, 17px);
+  color: var(--accent);
+  font-weight: 900;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Board & Rack Tiles */
+.tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  box-shadow: inset 0 -2px 0 var(--tile-bevel), 0 1px 2px rgba(0,0,0,0.35);
+  color: var(--tile-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.cell .tile { font-size: clamp(11px, 3vw, 20px); }
+.tile .t-letter { transform: translate(-6%, -4%); }
+.tile .t-pts {
+  position: absolute;
+  right: 9%;
+  bottom: 7%;
+  font-size: 0.44em;
+  font-weight: 800;
+  color: var(--tile-pts);
+  line-height: 1;
+}
+.tile.is-blank .t-letter { color: var(--tile-blank-fg); }
+.tile.is-blank .t-pts { color: var(--tile-blank-fg); opacity: 0.85; }
+.tile.tentative {
+  box-shadow: inset 0 -2px 0 var(--tile-bevel), 0 0 0 2px var(--tile-tentative-ring), 0 3px 8px rgba(0,0,0,0.45);
+  z-index: 6;
+  pointer-events: auto;
+  cursor: grab;
+}
+.tile.last-move {
+  box-shadow: inset 0 -2px 0 var(--tile-bevel), 0 0 0 2px var(--tile-last-ring);
+  z-index: 3;
+}
+.tile.anim-pop { animation: tileDrop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+@keyframes tileDrop {
+  0% { transform: scale(1.32); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Floating Live Projected Score Pill on Board */
+#liveScorePill {
+  position: absolute;
+  display: none;
+  z-index: 15;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+  border: 1.5px solid #ffffff;
+}
+#liveScorePill.valid { display: block; background: var(--success); color: #ffffff; }
+#liveScorePill.invalid { display: block; background: var(--danger); color: #ffffff; }
+
+/* Inline Status Strip (100% Solid Opaque) */
+#statusBar {
+  flex: 0 0 var(--status-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+#statusMsg { overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; }
+#statusMsg.valid { color: var(--success); }
+#statusMsg.error { color: var(--danger); }
+#btnOverrideTurn {
+  display: none;
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--warn);
+  background: var(--bg-surface-2);
+  color: var(--warn);
+  cursor: pointer;
+}
+#btnOverrideTurn.visible { display: inline-flex; }
+
+/* Bottom 7-Tile Rack & Action Strip (100% Solid Opaque) */
+#rackDock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px 8px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 35;
+}
+#rackTray {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 6px 8px 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--rack-wood-top) 0%, var(--rack-wood-bot) 100%);
+  border-bottom: 3px solid var(--rack-wood-lip);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  min-height: 56px;
+  align-items: center;
+  touch-action: none;
+}
+.rack-slot {
+  aspect-ratio: 1 / 1;
+  max-height: 48px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.rack-tile {
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  box-shadow: inset 0 -3px 0 var(--tile-bevel), 0 2px 5px rgba(0,0,0,0.38);
+  color: var(--tile-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(19px, 5.2vw, 24px);
+  font-weight: 800;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.rack-tile .t-letter { transform: translate(-5%, -4%); pointer-events: none; }
+.rack-tile .t-pts {
+  position: absolute;
+  right: 9%;
+  bottom: 7%;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--tile-pts);
+  pointer-events: none;
+}
+.rack-tile.is-blank .t-letter { color: var(--tile-blank-fg); font-size: 18px; }
+.rack-tile.selected {
+  transform: translateY(-7px) scale(1.06);
+  box-shadow: inset 0 -3px 0 var(--tile-bevel), 0 0 0 2.5px var(--accent), 0 8px 14px rgba(0,0,0,0.45);
+  z-index: 5;
+}
+.rack-tile.dragging-source { opacity: 0.25; }
+.rack-tile.disabled-rack { opacity: 0.55; cursor: default; }
+
+#actionRow {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.55fr;
+  gap: 6px;
+}
+.act-btn {
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.act-btn:active { transform: scale(0.96); }
+.act-btn:disabled { opacity: 0.38; pointer-events: none; }
+.act-btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+.act-btn.primary.ready {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+
+/* Drag Ghost */
+#dragGhost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  z-index: 500;
+  display: none;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+#dragGhost .rack-tile { box-shadow: inset 0 -3px 0 var(--tile-bevel), 0 12px 24px rgba(0,0,0,0.55); }
+
+/* Pass-and-Play Hand Privacy Curtain (100% Solid Opaque) */
+#privacyCurtain {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: var(--bg-app);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  gap: 16px;
+}
+#privacyCurtain.open { display: flex; }
+.curtain-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 22px;
+  border-radius: 18px;
+  background: var(--bg-modal);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.curtain-title { font-size: 22px; font-weight: 800; margin: 0; }
+.curtain-sub { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.45; }
+
+/* Modals & Viewport Containment (100% Solid Opaque) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-backdrop.sub-modal { z-index: 152; }
+.modal-backdrop.top-modal { z-index: 180; }
+
+.modal-card {
+  width: 100%;
+  max-height: calc(100dvh - 24px);
+  max-width: min(440px, calc(100vw - 24px));
+  background: var(--bg-modal);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.52);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.modal-title { font-size: 16px; font-weight: 800; margin: 0; }
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-footer {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* UI Controls Inside Modals */
+.btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.btn.success { background: var(--success); color: #ffffff; border-color: var(--success); }
+.btn.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+.btn.full { width: 100%; }
+.btn.sm { height: 32px; font-size: 12px; padding: 0 10px; border-radius: 8px; }
+
+.menu-list { display: flex; flex-direction: column; gap: 8px; }
+.menu-item {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+.menu-item:active { transform: scale(0.98); }
+.menu-item.accent-item { border-color: var(--accent); }
+.menu-footer-ver {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-top: 4px;
+}
+
+/* Setup Hub Controls */
+.field-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+.seg-group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+.seg-btn {
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.seat-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+.seat-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-header);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.text-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+.text-input:focus { border-color: var(--accent); }
+.nav-row {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.nav-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nav-row-title { font-size: 14px; font-weight: 700; }
+.nav-row-sub { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-row-chev { font-size: 16px; color: var(--text-muted); font-weight: 800; }
+
+/* Host & Join Online Room Styling */
+.room-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+}
+.room-code-val {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #111111;
+}
+.qr-wrap.collapsed { display: none; }
+.roster-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.roster-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+.roster-chip.joined { border-color: var(--success); color: var(--success); }
+
+/* Blank Tile A-Z Picker */
+.az-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.az-btn {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.az-btn:hover, .az-btn:active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* Exchange Tiles Grid */
+.ex-rack { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 6px 0; }
+.ex-tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--tile-bg-top) 0%, var(--tile-bg-bot) 100%);
+  box-shadow: inset 0 -3px 0 var(--tile-bevel);
+  color: var(--tile-fg);
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.ex-tile.picked {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: inset 0 -3px 0 var(--tile-bevel), 0 6px 12px rgba(0,0,0,0.35);
+}
+.ex-tile .t-pts { position: absolute; right: 5px; bottom: 3px; font-size: 9px; color: var(--tile-pts); }
+
+/* Scoreboard & Move History */
+.score-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.score-table th, .score-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.score-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-header);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.move-log { display: flex; flex-direction: column; gap: 6px; }
+.move-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.move-words { font-weight: 800; color: var(--accent); }
+
+/* Appearance Grid */
+.swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.swatch-btn {
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch-btn.active { border-color: var(--accent); }
+.swatch-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
+
+/* QR Scanner Video */
+#qrScannerWrap { display: none; flex-direction: column; gap: 8px; align-items: center; }
+#qrScannerWrap.open { display: flex; }
+#qrVideo { width: 100%; max-height: 220px; border-radius: 10px; background: #000000; object-fit: cover; }
+
+/* Rules List */
+.rules-sec { display: flex; flex-direction: column; gap: 4px; }
+.rules-sec h4 { margin: 0; font-size: 14px; color: var(--accent); }
+.rules-sec p { margin: 0; font-size: 13px; line-height: 1.48; color: var(--text-main); }
+
+/* Floating Toast (100% Solid Opaque) */
+#toast {
+  position: fixed;
+  top: calc(var(--hud-h) + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 300;
+  max-width: min(92vw, 380px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--bg-modal);
+  border: 1.5px solid var(--accent);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Desktop Landscape Comfort */
+@media (min-width: 760px) {
+  #topHud { padding: 0 14px; gap: 8px; }
+  #rackDock { padding: 8px 16px 10px; }
+  .cell { font-size: 10px; }
+}
+@media (max-width: 400px) {
+  #topHud { gap: 4px; padding: 0 5px; }
+  .hud-btn { height: 32px; min-width: 30px; padding: 0 6px; font-size: 13px; }
+  .hud-btn.icon-only { width: 30px; }
+  #bagBadge { font-size: 11px; padding: 3px 5px; }
+  #actionRow { gap: 4px; }
+  .act-btn { font-size: 11px; height: 36px; padding: 0 4px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topHud">
+    <button id="btnMenu" class="hud-btn icon-only" title="Main Menu" aria-label="Main Menu">☰</button>
+    <button id="syncPill" class="hud-btn" title="Online Room Sync">
+      <span id="syncDot" class="sync-dot"></span>
+      <span id="syncLabel">Local</span>
+    </button>
+    <button id="scoreStripBtn" title="Scoreboard & Word Log" aria-label="Scoreboard and Word Log"></button>
+    <span id="bagBadge" title="Remaining tiles in bag">Bag: 86</span>
+    <span id="timerPill" title="Turn timer">0:00</span>
+    <button id="btnFitBoard" class="hud-btn icon-only" title="Fit Board" aria-label="Fit Board" style="display:none;">⊡</button>
+    <button id="btnUndo" class="hud-btn icon-only" title="Undo Pass" aria-label="Undo" disabled>↶</button>
+    <button id="btnRules" class="hud-btn icon-only" title="How to Play" aria-label="Rules">?</button>
+    <button id="btnSound" class="hud-btn icon-only" title="Toggle Sound" aria-label="Sound">🔊</button>
+    <button id="btnHaptics" class="hud-btn icon-only" title="Toggle Haptics" aria-label="Haptics">📳</button>
+  </header>
+
+  <main id="boardStage" aria-label="WordRack 15 by 15 Board">
+    <div id="boardInner">
+      <div id="boardGrid"></div>
+      <div id="liveScorePill"></div>
+    </div>
+  </main>
+
+  <div id="statusBar">
+    <span id="statusMsg">Tap a tile or board square to play a word</span>
+    <button id="btnOverrideTurn">Pass for Player</button>
+  </div>
+
+  <section id="rackDock" aria-label="Your Tile Rack">
+    <div id="rackTray"></div>
+    <div id="actionRow">
+      <button id="btnRecall" class="act-btn" title="Recall tentative tiles">Recall</button>
+      <button id="btnShuffle" class="act-btn" title="Shuffle rack">Shuffle</button>
+      <button id="btnSwap" class="act-btn" title="Exchange tiles">Swap</button>
+      <button id="btnPass" class="act-btn" title="Pass turn">Pass</button>
+      <button id="btnPlay" class="act-btn primary" disabled>Play</button>
+    </div>
+  </section>
+</div>
+
+<div id="dragGhost"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="privacyCurtain">
+  <div class="curtain-card">
+    <div style="font-size:36px;">🔒</div>
+    <h2 id="curtainTitle" class="curtain-title">Pass to Player 2</h2>
+    <p id="curtainSub" class="curtain-sub">Keep racks private between turns. Tap below when ready to reveal your tiles.</p>
+    <button id="btnRevealRack" class="btn primary full">Tap to Show Tiles</button>
+  </div>
+</div>
+
+<div id="menuModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">WordRack</h2>
+      <button class="modal-close" data-close="menuModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="menu-list">
+        <button id="menuBtnResume" class="menu-item accent-item" style="display:none;"><span>▶ Resume Game</span><span>›</span></button>
+        <button id="menuBtnNew" class="menu-item"><span>✨ New Game</span><span>›</span></button>
+        <button id="menuBtnJoin" class="menu-item"><span>🔗 Join Game</span><span>›</span></button>
+        <button id="menuBtnScoreboard" class="menu-item"><span>📊 Scoreboard & Word Log</span><span>›</span></button>
+        <button id="menuBtnRules" class="menu-item"><span>📖 Rules & How to Play</span><span>›</span></button>
+        <button id="menuBtnChangeSeat" class="menu-item" style="display:none;"><span>🪑 Change My Seat</span><span>›</span></button>
+        <button id="menuBtnAppearance" class="menu-item"><span>🎨 Appearance</span><span>›</span></button>
+        <button id="menuBtnInstall" class="menu-item"><span>📲 Install App</span><span>›</span></button>
+      </div>
+      <div class="menu-footer-ver">WordRack v1.0.0 · Offline UK English Dictionary (<span id="dictCountLabel">48,625</span> words)</div>
+    </div>
+  </div>
+</div>
+
+<div id="newGameModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">New Game</h2>
+      <button class="modal-close" data-close="newGameModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="field-label">Players</div>
+        <div id="setupPlayerCount" class="seg-group">
+          <button class="seg-btn active" data-count="2">2 Players</button>
+          <button class="seg-btn" data-count="3">3 Players</button>
+          <button class="seg-btn" data-count="4">4 Players</button>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Seats (Human or WordBot)</div>
+        <div id="setupSeatsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <button id="btnOpenHostModal" class="nav-row">
+        <div class="nav-row-main">
+          <span class="nav-row-title">🌐 Host a Game</span>
+          <span id="hostRowSub" class="nav-row-sub">Invite players on other devices</span>
+        </div>
+        <span class="nav-row-chev">›</span>
+      </button>
+      <button id="btnOpenMatchOptions" class="nav-row">
+        <div class="nav-row-main">
+          <span class="nav-row-title">⚙ Match Options</span>
+          <span id="optionsRowSub" class="nav-row-sub">WordBot: Club · Untimed</span>
+        </div>
+        <span class="nav-row-chev">›</span>
+      </button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close="newGameModal">Cancel</button>
+      <button id="btnStartGame" class="btn primary">Start Game</button>
+    </div>
+  </div>
+</div>
+
+<div id="hostGameModal" class="modal-backdrop sub-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">🌐 Host a Game</h2>
+      <button class="modal-close" data-close="hostGameModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-code-box">
+        <div>
+          <div class="field-label" style="margin-bottom:2px;">Room Code</div>
+          <div id="hostRoomCode" class="room-code-val">----</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button id="btnCopyRoomLink" class="btn sm primary">Copy Link</button>
+          <button id="btnShareRoomLink" class="btn sm">Share</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+        <span id="hostRelayStatus" style="color:var(--text-muted);font-weight:700;">Connecting relays…</span>
+        <button id="btnToggleQr" class="btn sm">Hide QR</button>
+      </div>
+      <div id="hostQrWrap" class="qr-wrap">
+        <canvas id="hostQrCanvas" width="184" height="184"></canvas>
+        <span style="font-size:11px;font-weight:700;color:#333;">Scan with another device to join</span>
+      </div>
+      <div>
+        <div class="field-label">Live Seat Roster</div>
+        <div id="hostSeatsPreview" class="roster-chips"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnStopHosting" class="btn danger">Stop Hosting</button>
+      <button class="btn" data-close="hostGameModal">Back</button>
+      <button id="btnStartRoomGame" class="btn success">Start Room Game</button>
+    </div>
+  </div>
+</div>
+
+<div id="matchOptionsModal" class="modal-backdrop sub-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">⚙ Match Options</h2>
+      <button class="modal-close" data-close="matchOptionsModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="optBotSection">
+        <div class="field-label">WordBot Difficulty</div>
+        <div id="optBotDiff" class="seg-group">
+          <button class="seg-btn" data-diff="casual">Casual</button>
+          <button class="seg-btn active" data-diff="club">Club</button>
+          <button class="seg-btn" data-diff="master">Master</button>
+        </div>
+        <p id="optBotHint" style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Club: Wide UK vocabulary with balanced rack play and bonus hunting.</p>
+      </div>
+      <div>
+        <div class="field-label">Turn Timer</div>
+        <div id="optTurnTimer" class="seg-group">
+          <button class="seg-btn active" data-sec="0">Off</button>
+          <button class="seg-btn" data-sec="60">1m</button>
+          <button class="seg-btn" data-sec="120">2m</button>
+          <button class="seg-btn" data-sec="180">3m</button>
+          <button class="seg-btn" data-sec="300">5m</button>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">If time expires, unsubmitted tiles return to the rack and the turn passes automatically.</p>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+        <strong style="color:var(--text-main);">Dictionary:</strong> Offline UK English (Strict Auto-Validate) · Classic 15×15 Grid · 100 Tiles · +50 Full-Rack Bonus.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn primary" data-close="matchOptionsModal">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="joinGameModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">🔗 Join Online Game</h2>
+      <button class="modal-close" data-close="joinGameModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="joinDisconnectedView" style="display:flex;flex-direction:column;gap:12px;">
+        <button id="btnScanQr" class="btn primary full">📷 Scan Room QR Code</button>
+        <div id="qrScannerWrap">
+          <video id="qrVideo" playsinline muted></video>
+          <button id="btnStopQr" class="btn sm danger">Stop Camera</button>
+        </div>
+        <div>
+          <div class="field-label">Or Enter 4-Character Room Code</div>
+          <div style="display:flex;gap:8px;">
+            <input id="joinCodeInput" class="text-input" maxlength="4" placeholder="e.g. K7M4" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:0.2em;font-size:18px;font-weight:800;text-align:center;">
+            <button id="btnJoinRoom" class="btn primary">Join</button>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border-subtle);padding-top:10px;">
+          <button id="btnShortcutHost" class="btn full">🌐 Host a Game Instead</button>
+        </div>
+      </div>
+      <div id="joinConnectedView" style="display:none;flex-direction:column;gap:10px;">
+        <div class="room-code-box">
+          <div>
+            <div class="field-label" style="margin-bottom:2px;">Connected Room</div>
+            <div id="joinedRoomCode" class="room-code-val">----</div>
+          </div>
+          <span id="joinedRelayBadge" style="font-size:12px;font-weight:700;color:var(--success);">Live</span>
+        </div>
+        <div id="joinedSeatsList" class="roster-chips"></div>
+        <button id="btnJoinChangeSeat" class="btn full">🪑 Change My Seat</button>
+        <button id="btnJoinCopyLink" class="btn full">📋 Copy Invite Link</button>
+        <button id="btnLeaveRoom" class="btn danger full">Leave Room</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="seatPickerModal" class="modal-backdrop top-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">Who are you?</h2>
+      <button class="modal-close" data-close="seatPickerModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="field-label">Your Display Name (Optional)</div>
+        <input id="guestNameInput" class="text-input" maxlength="18" placeholder="Leave blank to keep seat name">
+      </div>
+      <div class="field-label">Select an Open Seat</div>
+      <div id="seatPickerList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="blankPickerModal" class="modal-backdrop top-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">Choose Blank Tile Letter</h2>
+      <button class="modal-close" data-close="blankPickerModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="blankAzGrid" class="az-grid"></div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnBlankReturn" class="btn danger" style="display:none;">Return to Rack</button>
+      <button class="btn" data-close="blankPickerModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="exchangeModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">Swap Tiles</h2>
+      <button class="modal-close" data-close="exchangeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:13px;color:var(--text-muted);">Tap 1 to 7 tiles to return to the bag and draw replacements. Swapping uses your turn.</p>
+      <div id="exchangeRackGrid" class="ex-rack"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close="exchangeModal">Cancel</button>
+      <button id="btnConfirmSwap" class="btn primary" disabled>Swap Selected</button>
+    </div>
+  </div>
+</div>
+
+<div id="scoreboardModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">📊 Scoreboard & Word Log</h2>
+      <button class="modal-close" data-close="scoreboardModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <table class="score-table">
+        <thead>
+          <tr><th>Player</th><th>Rack</th><th style="text-align:right;">Score</th></tr>
+        </thead>
+        <tbody id="scoreboardTbody"></tbody>
+      </table>
+      <div class="field-label" style="margin-top:4px;">Word History</div>
+      <div id="moveHistoryList" class="move-log"></div>
+    </div>
+  </div>
+</div>
+
+<div id="rulesModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">📖 How to Play WordRack</h2>
+      <button class="modal-close" data-close="rulesModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rules-sec">
+        <h4>Objective & Classic 15×15 Board</h4>
+        <p>Form intersecting UK English words on the 15×15 grid using your 7 letter tiles. The opening word must cover the centre star (★, worth 2W) and be at least 2 letters long. All later words connect horizontally or vertically to tiles already on the board.</p>
+      </div>
+      <div class="rules-sec">
+        <h4>Placing Tiles</h4>
+        <p>Drag tiles straight onto squares (they lift above your finger), tap a tile then a square, or tap any empty square to place an Across (→) / Down (↓) cursor and tap rack tiles or type on a keyboard. Pinch to zoom on phones and tap ⊡ to fit the board.</p>
+      </div>
+      <div class="rules-sec">
+        <h4>Strict UK Dictionary & Live Scoring</h4>
+        <p>Every main and cross word is validated automatically against the built-in offline UK English dictionary. Newly covered <strong>2L / 3L</strong> squares multiply that tile; <strong>2W / 3W</strong> multiply the entire word. Playing all 7 tiles in one turn scores a <strong>+50 point bonus</strong>. Blank tiles can represent any letter and score 0 points.</p>
+      </div>
+      <div class="rules-sec">
+        <h4>End of Game</h4>
+        <p>The game ends when the bag is empty and a player empties their rack (they gain the sum of opponents' unplayed tiles while opponents deduct theirs), or after 6 consecutive zero-score turns (each player deducts their own remaining tiles).</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnRulesGotIt" class="btn primary full" data-close="rulesModal">Got It</button>
+    </div>
+  </div>
+</div>
+
+<div id="appearanceModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">🎨 Appearance</h2>
+      <button class="modal-close" data-close="appearanceModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="field-label">Theme Mode</div>
+        <div id="prefModeGroup" class="seg-group">
+          <button class="seg-btn active" data-mode="dark">🌙 Dark</button>
+          <button class="seg-btn" data-mode="light">☀️ Light</button>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Board Palette</div>
+        <div id="prefPaletteGroup" class="swatch-grid">
+          <button class="swatch-btn active" data-palette="oak-sage"><span class="swatch-dot" style="background:#244a3e;"></span>Oak & Sage</button>
+          <button class="swatch-btn" data-palette="midnight-amber"><span class="swatch-dot" style="background:#1f2d47;"></span>Midnight Amber</button>
+          <button class="swatch-btn" data-palette="botanical-linen"><span class="swatch-dot" style="background:#5c5848;"></span>Botanical Linen</button>
+          <button class="swatch-btn" data-palette="high-contrast"><span class="swatch-dot" style="background:#00509d;"></span>High-Contrast</button>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Tile Style</div>
+        <div id="prefTileGroup" class="swatch-grid">
+          <button class="swatch-btn active" data-tile="maple"><span class="swatch-dot" style="background:#ebd3a2;"></span>Warm Maple</button>
+          <button class="swatch-btn" data-tile="ivory"><span class="swatch-dot" style="background:#f5f2eb;"></span>Classic Ivory</button>
+          <button class="swatch-btn" data-tile="ebony"><span class="swatch-dot" style="background:#262b32;"></span>Ebony & Gold</button>
+          <button class="swatch-btn" data-tile="contrast"><span class="swatch-dot" style="background:#ffe57f;"></span>High-Contrast</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnResetAppearance" class="btn">Reset Defaults</button>
+      <button class="btn primary" data-close="appearanceModal">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="installModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">📲 Install WordRack</h2>
+      <button class="modal-close" data-close="installModal">✕</button>
+    </div>
+    <div class="modal-body" id="installModalBody"></div>
+    <div class="modal-footer">
+      <button id="btnTriggerNativeInstall" class="btn primary" style="display:none;">Install Now</button>
+      <button class="btn" data-close="installModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="gameOverModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="gameOverTitle" class="modal-title">🏆 Game Over</h2>
+      <button class="modal-close" data-close="gameOverModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="gameOverReason" style="margin:0;font-size:13px;color:var(--text-muted);"></p>
+      <table class="score-table">
+        <thead><tr><th>Rank</th><th>Player</th><th style="text-align:right;">Final Score</th></tr></thead>
+        <tbody id="gameOverTbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close="gameOverModal">Inspect Board</button>
+      <button id="btnPlayAgain" class="btn primary">Play Again (Same Players)</button>
+    </div>
+  </div>
+</div>
+
+<script src="./dict-uk.js"></script>
+<script>
+(() => {
+'use strict';
+
+const APP_VERSION = '1.0.0';
+const BOARD_SIZE = 15;
+const RACK_SIZE = 7;
+const BINGO_BONUS = 50;
+const STORAGE_STATE_KEY = 'wordrack_local_state_v1';
+const STORAGE_PREFS_KEY = 'wordrack_prefs_v1';
+const STORAGE_SEEN_RULES_KEY = 'wordrack_seen_rules_v1';
+const STORAGE_PWA_INSTALLED_KEY = 'wordrack_pwa_installed_v1';
+const SESSION_ROOM_KEY = 'wordrack_active_room_v1';
+
+const BONUS_GRID = (() => {
+  const g = Array.from({ length: 15 }, () => Array(15).fill(''));
+  const set = (coords, code) => coords.forEach(([r, c]) => { g[r][c] = code; });
+  set([[0,0],[0,7],[0,14],[7,0],[7,14],[14,0],[14,7],[14,14]], '3W');
+  set([[1,1],[2,2],[3,3],[4,4],[1,13],[2,12],[3,11],[4,10],[13,1],[12,2],[11,3],[10,4],[13,13],[12,12],[11,11],[10,10]], '2W');
+  set([[7,7]], 'ST');
+  set([[1,5],[1,9],[5,1],[5,5],[5,9],[5,13],[9,1],[9,5],[9,9],[9,13],[13,5],[13,9]], '3L');
+  set([[0,3],[0,11],[2,6],[2,8],[3,0],[3,7],[3,14],[6,2],[6,6],[6,8],[6,12],[7,3],[7,11],[8,2],[8,6],[8,8],[8,12],[11,0],[11,7],[11,14],[12,6],[12,8],[14,3],[14,11]], '2L');
+  return g;
+})();
+const BONUS_LABEL = { '2L': '2L', '3L': '3L', '2W': '2W', '3W': '3W', 'ST': '★', '': '' };
+
+const TILE_DIST = [
+  ['', 2, 0],
+  ['E', 12, 1], ['A', 9, 1], ['I', 9, 1], ['O', 8, 1], ['N', 6, 1], ['R', 6, 1], ['T', 6, 1], ['L', 4, 1], ['S', 4, 1], ['U', 4, 1],
+  ['D', 4, 2], ['G', 3, 2],
+  ['B', 2, 3], ['C', 2, 3], ['M', 2, 3], ['P', 2, 3],
+  ['F', 2, 4], ['H', 2, 4], ['V', 2, 4], ['W', 2, 4], ['Y', 2, 4],
+  ['K', 1, 5],
+  ['J', 1, 8], ['X', 1, 8],
+  ['Q', 1, 10], ['Z', 1, 10]
+];
+
+function getOrCreateDeviceId() {
+  let id = localStorage.getItem('wordrack_device_id');
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem('wordrack_device_id', id);
+  }
+  return id;
+}
+const DEVICE_ID = getOrCreateDeviceId();
+
+function randCode(len = 4) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function randToken(len = 16) {
+  const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let s = '';
+  for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function $(id) { return document.getElementById(id); }
+
+const DEFAULT_PREFS = { mode: 'dark', palette: 'oak-sage', tileStyle: 'maple', sound: true, haptics: true };
+let prefs = (() => {
+  try { return Object.assign({}, DEFAULT_PREFS, JSON.parse(localStorage.getItem(STORAGE_PREFS_KEY) || '{}')); }
+  catch { return Object.assign({}, DEFAULT_PREFS); }
+})();
+function savePrefs() { try { localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(prefs)); } catch {} }
+
+const SFX = (() => {
+  let ctx = null;
+  function getCtx() {
+    if (!prefs.sound) return null;
+    if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function tone(freq, dur, type = 'triangle', gainVal = 0.14, delay = 0) {
+    const c = getCtx();
+    if (!c) return;
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(g); g.connect(c.destination);
+    osc.start(now); osc.stop(now + dur + 0.02);
+  }
+  function vib(pattern) {
+    if (!prefs.haptics) return;
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch {}
+  }
+  return {
+    tap() { tone(520, 0.055, 'triangle', 0.12); vib(8); },
+    place() { tone(310, 0.075, 'sine', 0.16); tone(620, 0.05, 'triangle', 0.08, 0.015); vib(14); },
+    recall() { tone(260, 0.07, 'triangle', 0.10); vib(8); },
+    shuffle() { for (let i = 0; i < 4; i++) tone(320 + i * 70, 0.04, 'triangle', 0.07, i * 0.035); vib([8, 25, 8]); },
+    wordValid() { tone(523.25, 0.11, 'triangle', 0.14, 0); tone(659.25, 0.13, 'triangle', 0.14, 0.07); tone(783.99, 0.18, 'triangle', 0.14, 0.14); vib([15, 30, 20]); },
+    bingo() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.16, i * 0.075)); vib([25, 30, 25, 30, 45]); },
+    error() { tone(190, 0.16, 'sawtooth', 0.10); vib([25, 25, 25]); },
+    tick() { tone(880, 0.04, 'sine', 0.07); },
+    win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'triangle', 0.16, i * 0.10)); vib([30, 40, 50]); }
+  };
+})();
+
+function applyPrefs() {
+  const html = document.documentElement;
+  html.setAttribute('data-mode', prefs.mode);
+  html.setAttribute('data-palette', prefs.palette);
+  html.setAttribute('data-tile-style', prefs.tileStyle);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    const bg = getComputedStyle(html).getPropertyValue('--bg-header').trim();
+    if (bg) metaTheme.setAttribute('content', bg);
+  }
+  $('btnSound').textContent = prefs.sound ? '🔊' : '🔇';
+  $('btnSound').classList.toggle('active', prefs.sound);
+  $('btnHaptics').textContent = prefs.haptics ? '📳' : '📴';
+  $('btnHaptics').classList.toggle('active', prefs.haptics);
+  document.querySelectorAll('#prefModeGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === prefs.mode));
+  document.querySelectorAll('#prefPaletteGroup .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.palette === prefs.palette));
+  document.querySelectorAll('#prefTileGroup .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.tile === prefs.tileStyle));
+}
+
+const PWAInstall = (() => {
+  let deferredPrompt = null;
+  function detectStandalone() {
+    const modes = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'];
+    const mediaStandalone = modes.some(m => window.matchMedia && window.matchMedia(`(display-mode: ${m})`).matches);
+    const iosStandalone = window.navigator.standalone === true;
+    const androidRef = document.referrer && document.referrer.startsWith('android-app://');
+    const urlPwa = new URLSearchParams(window.location.search).get('source') === 'pwa';
+    const storedInstalled = localStorage.getItem(STORAGE_PWA_INSTALLED_KEY) === '1';
+    return Boolean(mediaStandalone || iosStandalone || androidRef || urlPwa || storedInstalled);
+  }
+  async function refreshInstallState() {
+    let installed = detectStandalone();
+    if (!installed && navigator.getInstalledRelatedApps) {
+      try { const apps = await navigator.getInstalledRelatedApps(); if (apps && apps.length > 0) installed = true; } catch {}
+    }
+    document.documentElement.classList.toggle('pwa-installed', installed);
+    const btn = $('menuBtnInstall');
+    if (btn) btn.style.display = installed ? 'none' : '';
+    return installed;
+  }
+  function init() {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      localStorage.removeItem(STORAGE_PWA_INSTALLED_KEY);
+      refreshInstallState();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      localStorage.setItem(STORAGE_PWA_INSTALLED_KEY, '1');
+      refreshInstallState();
+      showToast('WordRack installed! Launch it anytime offline.');
+    });
+    ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].forEach(m => {
+      try { window.matchMedia(`(display-mode: ${m})`).addEventListener('change', () => refreshInstallState()); } catch {}
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+    refreshInstallState();
+  }
+  function openModal() {
+    const body = $('installModalBody');
+    const nativeBtn = $('btnTriggerNativeInstall');
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    if (deferredPrompt) {
+      nativeBtn.style.display = '';
+      body.innerHTML = `<p style="margin:0;font-size:14px;line-height:1.5;">Install <strong>WordRack</strong> on your device for instant full-screen offline play — including flights and offline commutes.</p>`;
+    } else {
+      nativeBtn.style.display = 'none';
+      if (isIOS) {
+        body.innerHTML = `<p style="margin:0;font-size:13px;line-height:1.5;"><strong>iPhone / iPad (Safari):</strong><br>1. Tap the <strong>Share</strong> icon (square with upward arrow).<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> to launch WordRack full-screen offline.</p>`;
+      } else if (isAndroid) {
+        body.innerHTML = `<p style="margin:0;font-size:13px;line-height:1.5;"><strong>Android (Chrome):</strong><br>1. Tap the <strong>⋮ menu</strong> in the browser toolbar.<br>2. Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>3. Confirm to install WordRack for offline play.</p>`;
+      } else {
+        body.innerHTML = `<p style="margin:0;font-size:13px;line-height:1.5;"><strong>Desktop (Chrome / Edge):</strong><br>Click the <strong>Install icon</strong> in the right side of the address bar (or open the browser menu → <strong>Save and share → Install WordRack</strong>).</p>`;
+      }
+    }
+    openModalById('installModal');
+  }
+  async function triggerNative() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const res = await deferredPrompt.userChoice;
+    if (res && res.outcome === 'accepted') {
+      localStorage.setItem(STORAGE_PWA_INSTALLED_KEY, '1');
+      closeModalById('installModal');
+    }
+    deferredPrompt = null;
+    refreshInstallState();
+  }
+  return { init, refreshInstallState, openModal, triggerNative };
+})();
+
+function buildTileBag() {
+  const bag = [];
+  let seq = 1;
+  for (const [letter, count, points] of TILE_DIST) {
+    for (let i = 0; i < count; i++) bag.push({ id: 't' + (seq++), letter, points, isBlank: letter === '' });
+  }
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+  }
+  return bag;
+}
+function drawFromBag(bag, n) {
+  const drawn = [];
+  while (drawn.length < n && bag.length > 0) drawn.push(bag.pop());
+  return drawn;
+}
+
+function createInitialState(config) {
+  const bag = buildTileBag();
+  const players = config.seats.map((s, idx) => ({
+    id: 'p' + idx,
+    name: (s.name || (s.isAI ? `WordBot ${idx}` : `Player ${idx + 1}`)).trim() || `Player ${idx + 1}`,
+    nameUpdatedAt: Date.now(),
+    claimedByDeviceId: s.claimedByDeviceId || (config.roomId === 'LOCAL' ? (s.isAI ? null : DEVICE_ID) : (idx === 0 ? DEVICE_ID : null)),
+    isAI: Boolean(s.isAI),
+    aiOwnerDeviceId: s.isAI ? DEVICE_ID : null,
+    rack: drawFromBag(bag, RACK_SIZE),
+    score: 0
+  }));
+  const turnTimerSec = Number(config.turnTimerSec || 0);
+  return {
+    version: 2,
+    roomId: config.roomId || 'LOCAL',
+    sessionToken: config.sessionToken || 'LOCAL',
+    botDifficulty: config.botDifficulty || 'club',
+    turnTimerSec,
+    turnDeadlineAt: turnTimerSec > 0 ? Date.now() + turnTimerSec * 1000 : null,
+    gameStatus: 'active',
+    commitSeq: (config.prevCommitSeq || 0) + 1,
+    turnSeq: 0,
+    activePlayerIndex: 0,
+    players,
+    board: Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null)),
+    tileBag: bag,
+    consecutivePasses: 0,
+    moveHistory: [],
+    lastMoveEvent: null,
+    undoStack: [],
+    updatedAt: Date.now()
+  };
+}
+
+function isBoardEmpty(board) {
+  for (let r = 0; r < BOARD_SIZE; r++) for (let c = 0; c < BOARD_SIZE; c++) if (board[r][c]) return false;
+  return true;
+}
+
+function evaluatePlacement(board, placements) {
+  if (!placements || placements.length === 0) {
+    return { valid: false, reason: 'Place tiles on the board to form a word.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  }
+  const placedMap = new Map();
+  for (const p of placements) {
+    if (p.r < 0 || p.r >= BOARD_SIZE || p.c < 0 || p.c >= BOARD_SIZE) {
+      return { valid: false, reason: 'Placement out of bounds.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+    }
+    const key = p.r * 15 + p.c;
+    if (board[p.r][p.c] || placedMap.has(key)) {
+      return { valid: false, reason: 'Square already occupied.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+    }
+    const ch = p.tile.isBlank ? (p.tile.assignedLetter || '') : p.tile.letter;
+    if (!ch || !/^[A-Z]$/.test(ch)) {
+      return { valid: false, reason: 'Choose a letter for the blank tile.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+    }
+    placedMap.set(key, p);
+  }
+  const rows = new Set(placements.map(p => p.r));
+  const cols = new Set(placements.map(p => p.c));
+  const sameRow = rows.size === 1;
+  const sameCol = cols.size === 1;
+  if (!sameRow && !sameCol) {
+    return { valid: false, reason: 'Tiles must be placed in a single row or column.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  }
+  const getCell = (r, c) => {
+    if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return null;
+    if (board[r][c]) return { tile: board[r][c], isNew: false };
+    const hit = placedMap.get(r * 15 + c);
+    return hit ? { tile: hit.tile, isNew: true } : null;
+  };
+  const cellChar = (cell) => cell.tile.isBlank ? cell.tile.assignedLetter : cell.tile.letter;
+  const boardEmpty = isBoardEmpty(board);
+  if (boardEmpty) {
+    if (!placedMap.has(7 * 15 + 7)) return { valid: false, reason: 'First word must cover the centre star (★).', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+    if (placements.length < 2) return { valid: false, reason: 'First word must be at least 2 letters long.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  }
+  let horiz = sameRow;
+  if (placements.length === 1) {
+    const { r, c } = placements[0];
+    const hasH = Boolean(getCell(r, c - 1) || getCell(r, c + 1));
+    const hasV = Boolean(getCell(r - 1, c) || getCell(r + 1, c));
+    if (!hasH && hasV) horiz = false;
+  }
+  if (horiz) {
+    const r = placements[0].r;
+    const minC = Math.min(...placements.map(p => p.c));
+    const maxC = Math.max(...placements.map(p => p.c));
+    for (let c = minC; c <= maxC; c++) if (!getCell(r, c)) return { valid: false, reason: 'Placed tiles must form a continuous line with no gaps.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  } else {
+    const c = placements[0].c;
+    const minR = Math.min(...placements.map(p => p.r));
+    const maxR = Math.max(...placements.map(p => p.r));
+    for (let r = minR; r <= maxR; r++) if (!getCell(r, c)) return { valid: false, reason: 'Placed tiles must form a continuous line with no gaps.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  }
+  if (!boardEmpty) {
+    let connected = false;
+    for (const p of placements) {
+      const nbrs = [[p.r-1,p.c],[p.r+1,p.c],[p.r,p.c-1],[p.r,p.c+1]];
+      if (nbrs.some(([nr, nc]) => nr >= 0 && nr < 15 && nc >= 0 && nc < 15 && board[nr][nc])) { connected = true; break; }
+    }
+    if (!connected) return { valid: false, reason: 'Word must connect to tiles already on the board.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  }
+  function extractWord(r, c, dr, dc) {
+    let sr = r, sc = c;
+    while (getCell(sr - dr, sc - dc)) { sr -= dr; sc -= dc; }
+    let word = '', basePts = 0, wordMult = 1;
+    const cells = [];
+    let cr = sr, cc = sc;
+    while (true) {
+      const cell = getCell(cr, cc);
+      if (!cell) break;
+      word += cellChar(cell);
+      let lPts = cell.tile.isBlank ? 0 : cell.tile.points;
+      if (cell.isNew) {
+        const b = BONUS_GRID[cr][cc];
+        if (b === '2L') lPts *= 2;
+        else if (b === '3L') lPts *= 3;
+        else if (b === '2W' || b === 'ST') wordMult *= 2;
+        else if (b === '3W') wordMult *= 3;
+      }
+      basePts += lPts;
+      cells.push([cr, cc]);
+      cr += dr; cc += dc;
+    }
+    return { word, points: basePts * wordMult, cells };
+  }
+  const words = [];
+  const main = extractWord(placements[0].r, placements[0].c, horiz ? 0 : 1, horiz ? 1 : 0);
+  if (main.word.length >= 2) words.push(main);
+  for (const p of placements) {
+    const cross = extractWord(p.r, p.c, horiz ? 1 : 0, horiz ? 0 : 1);
+    if (cross.word.length >= 2) words.push(cross);
+  }
+  if (words.length === 0) return { valid: false, reason: 'Word must be at least 2 letters long.', score: 0, bingoBonus: 0, words: [], invalidWords: [] };
+  const invalidWords = words.filter(w => !window.WORDRACK_DICT.has(w.word)).map(w => w.word);
+  const wordScoreSum = words.reduce((s, w) => s + w.points, 0);
+  const bingoBonus = placements.length === RACK_SIZE ? BINGO_BONUS : 0;
+  const totalScore = wordScoreSum + bingoBonus;
+  if (invalidWords.length > 0) {
+    return { valid: false, reason: `Not in UK dictionary: ${invalidWords.join(', ')}`, score: totalScore, bingoBonus, words, invalidWords };
+  }
+  return {
+    valid: true,
+    reason: words.map(w => `${w.word} (+${w.points})`).join(' · ') + (bingoBonus ? ` · +${bingoBonus} Rack Bonus!` : ''),
+    score: totalScore, bingoBonus, words, invalidWords: []
+  };
+}
+
+const WordBot = (() => {
+  const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const VOWELS = new Set(['A','E','I','O','U']);
+  function transposeBoard(board) {
+    const t = Array.from({ length: 15 }, () => Array(15).fill(null));
+    for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) t[c][r] = board[r][c];
+    return t;
+  }
+  function cellLetter(tile) { return tile ? (tile.isBlank ? tile.assignedLetter : tile.letter) : ''; }
+  function computeCrossChecks(board) {
+    const checks = Array.from({ length: 15 }, () => Array(15).fill(0x3FFFFFF));
+    const dict = window.WORDRACK_DICT;
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        if (board[r][c]) { checks[r][c] = 0; continue; }
+        let up = '', down = '';
+        let rr = r - 1;
+        while (rr >= 0 && board[rr][c]) { up = cellLetter(board[rr][c]) + up; rr--; }
+        rr = r + 1;
+        while (rr < 15 && board[rr][c]) { down += cellLetter(board[rr][c]); rr++; }
+        if (!up && !down) { checks[r][c] = 0x3FFFFFF; continue; }
+        let mask = 0;
+        for (let i = 0; i < 26; i++) if (dict.has(up + AZ[i] + down)) mask |= (1 << i);
+        checks[r][c] = mask;
+      }
+    }
+    return checks;
+  }
+  function rackLeaveScore(remRack, difficulty, bagCount) {
+    if (bagCount === 0) return -remRack.length * 4;
+    if (difficulty === 'casual') return 0;
+    let score = 0, vowels = 0, cons = 0;
+    const counts = {};
+    for (const t of remRack) {
+      if (t.isBlank) { score += (difficulty === 'master' ? 20 : 10); continue; }
+      const ch = t.letter;
+      counts[ch] = (counts[ch] || 0) + 1;
+      if (VOWELS.has(ch)) vowels++; else cons++;
+      if (ch === 'S') score += (difficulty === 'master' ? 7 : 4);
+      if (ch === 'Q') score -= 8;
+      if (ch === 'V' || ch === 'W') score -= 2.5;
+    }
+    if (counts['Q'] && counts['U']) score += 6;
+    for (const ch in counts) if (counts[ch] >= 2) score -= (counts[ch] - 1) * (difficulty === 'master' ? 3.5 : 1.5);
+    if (remRack.length >= 3) {
+      const diff = Math.abs(vowels - cons);
+      if (diff >= 3) score -= diff * (difficulty === 'master' ? 2.2 : 1.0);
+    }
+    return score;
+  }
+  function generateMoves(state, playerIdx) {
+    const rack = state.players[playerIdx].rack;
+    if (!rack || rack.length === 0) return [];
+    const trie = window.WORDRACK_DICT.getTrie();
+    const board = state.board;
+    const emptyBoard = isBoardEmpty(board);
+    const difficulty = state.botDifficulty || 'club';
+    const deadline = Date.now() + (difficulty === 'master' ? 420 : 260);
+    const candidates = [];
+    const rackByLetter = Array.from({ length: 26 }, () => []);
+    const blankTiles = [];
+    for (const t of rack) {
+      if (t.isBlank) blankTiles.push(t);
+      else rackByLetter[t.letter.charCodeAt(0) - 65].push(t);
+    }
+    const rackCounts = rackByLetter.map(arr => arr.length);
+
+    function searchOriented(bView, transposed) {
+      const crossChecks = computeCrossChecks(bView);
+      const rowsToScan = emptyBoard ? [7] : Array.from({ length: 15 }, (_, i) => i);
+      for (const r of rowsToScan) {
+        if (Date.now() > deadline) return;
+        const row = bView[r];
+        const anchors = [];
+        for (let c = 0; c < 15; c++) {
+          if (row[c]) continue;
+          if (emptyBoard) { if (r === 7 && c === 7) anchors.push(7); }
+          else {
+            const adj = (r > 0 && bView[r-1][c]) || (r < 14 && bView[r+1][c]) || (c > 0 && row[c-1]) || (c < 14 && row[c+1]);
+            if (adj) anchors.push(c);
+          }
+        }
+        if (anchors.length === 0) continue;
+        let prevAnchor = -1;
+        for (const anchor of anchors) {
+          if (Date.now() > deadline) return;
+          const starts = [];
+          if (anchor > 0 && row[anchor - 1]) {
+            let s = anchor - 1;
+            while (s > 0 && row[s - 1]) s--;
+            starts.push(s);
+          } else {
+            const minS = Math.max(prevAnchor + 1, anchor - (rack.length - 1));
+            for (let s = minS; s <= anchor; s++) if (s === 0 || !row[s - 1]) starts.push(s);
+          }
+          prevAnchor = anchor;
+          for (const startCol of starts) {
+            if (Date.now() > deadline) return;
+            extendRight(r, startCol, anchor, trie, [], rackCounts, blankTiles.length, bView, crossChecks, transposed);
+          }
+        }
+      }
+    }
+    function extendRight(r, col, anchor, node, placed, counts, blanksLeft, bView, crossChecks, transposed) {
+      if (Date.now() > deadline) return;
+      const row = bView[r];
+      if (col < 15 && row[col]) {
+        const next = node[cellLetter(row[col]).toLowerCase()];
+        if (next) extendRight(r, col + 1, anchor, next, placed, counts, blanksLeft, bView, crossChecks, transposed);
+        return;
+      }
+      if (node.$ && placed.length > 0 && col > anchor) {
+        const usedIds = new Set();
+        const placements = [];
+        let ok = true;
+        for (const p of placed) {
+          let tileObj = null;
+          if (p.isBlank) {
+            tileObj = blankTiles.find(bt => !usedIds.has(bt.id));
+            if (!tileObj) { ok = false; break; }
+            usedIds.add(tileObj.id);
+            tileObj = Object.assign({}, tileObj, { assignedLetter: p.letter });
+          } else {
+            tileObj = rackByLetter[p.idx].find(rt => !usedIds.has(rt.id));
+            if (!tileObj) { ok = false; break; }
+            usedIds.add(tileObj.id);
+          }
+          placements.push({ r: transposed ? p.c : p.r, c: transposed ? p.r : p.c, tile: tileObj });
+        }
+        if (ok) { candidates.push(placements); if (candidates.length > 1600) return; }
+      }
+      if (col >= 15 || placed.length >= rack.length) return;
+      const mask = crossChecks[r][col];
+      if (!mask) return;
+      for (let i = 0; i < 26; i++) {
+        if (!(mask & (1 << i))) continue;
+        const next = node[String.fromCharCode(97 + i)];
+        if (!next) continue;
+        if (counts[i] > 0) {
+          counts[i]--;
+          placed.push({ r, c: col, idx: i, letter: AZ[i], isBlank: false });
+          extendRight(r, col + 1, anchor, next, placed, counts, blanksLeft, bView, crossChecks, transposed);
+          placed.pop();
+          counts[i]++;
+        } else if (blanksLeft > 0 && candidates.length < 900) {
+          placed.push({ r, c: col, idx: i, letter: AZ[i], isBlank: true });
+          extendRight(r, col + 1, anchor, next, placed, counts, blanksLeft - 1, bView, crossChecks, transposed);
+          placed.pop();
+        }
+      }
+    }
+    searchOriented(board, false);
+    if (!emptyBoard) searchOriented(transposeBoard(board), true);
+    const seen = new Set();
+    const scored = [];
+    for (const placements of candidates) {
+      const sig = placements.map(p => `${p.r},${p.c},${p.tile.isBlank ? p.tile.assignedLetter : p.tile.letter}`).sort().join('|');
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      const ev = evaluatePlacement(board, placements);
+      if (!ev.valid) continue;
+      const usedIds = new Set(placements.map(p => p.tile.id));
+      const remRack = rack.filter(t => !usedIds.has(t.id));
+      const leave = rackLeaveScore(remRack, difficulty, state.tileBag.length);
+      const allCommon = ev.words.every(w => window.WORDRACK_DICT.isCommon(w.word));
+      scored.push({ placements, eval: ev, allCommon, equity: ev.score + leave });
+    }
+    return scored;
+  }
+  function chooseAction(state, playerIdx) {
+    const scored = generateMoves(state, playerIdx);
+    const difficulty = state.botDifficulty || 'club';
+    const rack = state.players[playerIdx].rack;
+    if (scored.length === 0) {
+      if (state.tileBag.length >= RACK_SIZE && rack.length > 0) {
+        const swapTiles = rack.filter(t => !t.isBlank && t.letter !== 'S').slice(0, Math.min(4, rack.length));
+        if (swapTiles.length > 0) return { type: 'exchange', tileIds: swapTiles.map(t => t.id) };
+      }
+      return { type: 'pass' };
+    }
+    if (difficulty === 'casual') {
+      const common = scored.filter(m => m.allCommon && m.eval.words[0].word.length >= 3);
+      const pool = common.length > 0 ? common : scored;
+      pool.sort((a, b) => a.eval.score - b.eval.score);
+      const lo = Math.floor(pool.length * 0.45);
+      const hi = Math.max(lo, Math.floor(pool.length * 0.80));
+      const pick = pool[lo + Math.floor(Math.random() * (hi - lo + 1))];
+      return { type: 'play', placements: pick.placements, eval: pick.eval };
+    }
+    if (difficulty === 'club') {
+      scored.sort((a, b) => b.equity - a.equity);
+      const pick = scored[Math.floor(Math.random() * Math.min(4, scored.length))];
+      return { type: 'play', placements: pick.placements, eval: pick.eval };
+    }
+    scored.sort((a, b) => b.equity - a.equity);
+    return { type: 'play', placements: scored[0].placements, eval: scored[0].eval };
+  }
+  return { chooseAction };
+})();
+
+/* =========================================================
+   6. PURE-JS ISO QR CODE GENERATOR (ZERO CDN, ECC-L v1–v8)
+   ========================================================= */
+const QRGen = (() => {
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x; LOG[x] = i; x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function rsGenPoly(deg) {
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) { next[j] ^= p[j]; next[j + 1] ^= gfMul(p[j], EXP[i]); }
+      p = next;
+    }
+    return p;
+  }
+  function rsEncode(data, ecLen) {
+    const gen = rsGenPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], factor);
+      rem[ecLen - 1] = gfMul(gen[ecLen], factor);
+    }
+    return rem;
+  }
+  const SPECS = {
+    1: [26, 7, 1, []], 2: [44, 10, 1, [6, 18]], 3: [70, 15, 1, [6, 22]], 4: [100, 20, 1, [6, 26]],
+    5: [134, 26, 1, [6, 30]], 6: [172, 18, 2, [6, 34]], 7: [196, 20, 2, [6, 22, 38]], 8: [242, 24, 2, [6, 24, 42]]
+  };
+  function encodeMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    for (; ver <= 8; ver++) {
+      const [tot, ec, blocks] = SPECS[ver];
+      if (bytes.length <= tot - ec * blocks - 2) break;
+    }
+    if (ver > 8) ver = 8;
+    const [totCW, ecPerBlock, numBlocks, align] = SPECS[ver];
+    const dataCW = totCW - ecPerBlock * numBlocks;
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(Math.min(bytes.length, dataCW - 2), 8);
+    for (let i = 0; i < Math.min(bytes.length, dataCW - 2); i++) pushBits(bytes[i], 8);
+    for (let i = 0; i < 4 && bits.length < dataCW * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const data = new Uint8Array(dataCW);
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      data[i >> 3] = b;
+    }
+    let idx = bits.length >> 3;
+    const pads = [0xec, 0x11];
+    for (let p = 0; idx < dataCW; idx++, p++) data[idx] = pads[p & 1];
+    const shortLen = Math.floor(dataCW / numBlocks);
+    const longBlocks = dataCW % numBlocks;
+    const dBlocks = [], eBlocks = [];
+    let off = 0;
+    for (let b = 0; b < numBlocks; b++) {
+      const len = shortLen + (b >= numBlocks - longBlocks ? 1 : 0);
+      const slice = data.slice(off, off + len);
+      off += len; dBlocks.push(slice); eBlocks.push(rsEncode(slice, ecPerBlock));
+    }
+    const finalCW = [];
+    for (let i = 0; i < shortLen + (longBlocks ? 1 : 0); i++) for (let b = 0; b < numBlocks; b++) if (i < dBlocks[b].length) finalCW.push(dBlocks[b][i]);
+    for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < numBlocks; b++) finalCW.push(eBlocks[b][i]);
+    const N = ver * 4 + 17;
+    const mat = Array.from({ length: N }, () => new Int8Array(N));
+    const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+    const setMod = (r, c, dark, fn = false) => {
+      if (r < 0 || c < 0 || r >= N || c >= N) return;
+      mat[r][c] = dark ? 2 : 1; if (fn) isFunc[r][c] = 1;
+    };
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r < 0 || c < 0 || r >= N || c >= N) continue;
+        const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setMod(r, c, dark, true);
+      }
+    };
+    drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+    for (const r of align) for (const c of align) {
+      if (isFunc[r][c]) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setMod(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+    }
+    for (let i = 8; i < N - 8; i++) { setMod(6, i, i % 2 === 0, true); setMod(i, 6, i % 2 === 0, true); }
+    setMod(N - 8, 8, true, true);
+    for (let i = 0; i <= 8; i++) { if (!isFunc[8][i]) isFunc[8][i] = 1; if (!isFunc[i][8]) isFunc[i][8] = 1; }
+    for (let i = N - 8; i < N; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+    if (ver >= 7) {
+      let rem = ver;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+      const vBits = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = Boolean((vBits >>> i) & 1);
+        const a = N - 11 + (i % 3), b = Math.floor(i / 3);
+        setMod(a, b, bit, true); setMod(b, a, bit, true);
+      }
+    }
+    let bitIdx = 0;
+    const totalBits = finalCW.length * 8;
+    for (let right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = ((right + 1) & 2) === 0;
+      for (let vert = 0; vert < N; vert++) {
+        const r = upward ? (N - 1 - vert) : vert;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (isFunc[r][c]) continue;
+          let dark = false;
+          if (bitIdx < totalBits) { dark = Boolean((finalCW[bitIdx >> 3] >>> (7 - (bitIdx & 7))) & 1); bitIdx++; }
+          if ((r + c) % 2 === 0) dark = !dark;
+          mat[r][c] = dark ? 2 : 1;
+        }
+      }
+    }
+    const fmt = 0x77c4;
+    for (let i = 0; i <= 5; i++) setMod(8, i, Boolean((fmt >>> (14 - i)) & 1), true);
+    setMod(8, 7, Boolean((fmt >>> 8) & 1), true);
+    setMod(8, 8, Boolean((fmt >>> 7) & 1), true);
+    setMod(7, 8, Boolean((fmt >>> 6) & 1), true);
+    for (let i = 9; i < 15; i++) setMod(14 - i, 8, Boolean((fmt >>> (14 - i)) & 1), true);
+    for (let i = 0; i < 8; i++) setMod(8, N - 1 - i, Boolean((fmt >>> i) & 1), true);
+    for (let i = 8; i < 15; i++) setMod(N - 15 + i, 8, Boolean((fmt >>> i) & 1), true);
+    return { size: N, mat };
+  }
+  function drawToCanvas(canvas, text) {
+    const { size, mat } = encodeMatrix(text);
+    const ctx = canvas.getContext('2d');
+    const quiet = 3;
+    const total = size + quiet * 2;
+    const px = canvas.width;
+    const scale = px / total;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = '#111111';
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+      if (mat[r][c] === 2) ctx.fillRect(Math.floor((c + quiet) * scale), Math.floor((r + quiet) * scale), Math.ceil(scale), Math.ceil(scale));
+    }
+  }
+  return { drawToCanvas };
+})();
+
+/* =========================================================
+   7. MULTI-TRANSPORT ONLINE SYNC (BC + 3-BROKER MQTT + WEBRTC)
+   ========================================================= */
+const SyncLayer = (() => {
+  const BROKERS = [
+    { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+    { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
+    { name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
+  ];
+  const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+
+  let bc = null;
+  try { bc = new BroadcastChannel('wordrack_sync_v1'); } catch {}
+
+  let active = false, isHost = false, roomId = null, sessionToken = null, mySeatIdx = -1;
+  let onPacketCb = null, onStatusCb = null, onPeerLeaveCb = null;
+  const seenMsgIds = [], seenSet = new Set();
+  const sockets = new Map();
+  const peers = new Map();
+  let heartbeatTimer = null;
+
+  function markSeen(id) {
+    if (!id) return false;
+    if (seenSet.has(id)) return true;
+    seenSet.add(id); seenMsgIds.push(id);
+    if (seenMsgIds.length > 256) seenSet.delete(seenMsgIds.shift());
+    return false;
+  }
+  function encodeVarLen(n) {
+    const out = [];
+    do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 0x80; out.push(d); } while (n > 0);
+    return out;
+  }
+  function encodeStr(str) {
+    const b = new TextEncoder().encode(str);
+    return [(b.length >> 8) & 0xff, b.length & 0xff, ...b];
+  }
+  function pktConnect(clientId, willTopic, willPayload) {
+    const vh = [0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x06, 0x00, 15];
+    const pl = [...encodeStr(clientId), ...encodeStr(willTopic), ...encodeStr(willPayload)];
+    return new Uint8Array([0x10, ...encodeVarLen(vh.length + pl.length), ...vh, ...pl]);
+  }
+  function pktSubscribe(pid, topic) {
+    const body = [(pid >> 8) & 0xff, pid & 0xff, ...encodeStr(topic), 0x00];
+    return new Uint8Array([0x82, ...encodeVarLen(body.length), ...body]);
+  }
+  function pktPublish(topic, payloadStr, retain = false) {
+    const t = encodeStr(topic);
+    const p = new TextEncoder().encode(payloadStr);
+    const hdr = 0x30 | (retain ? 0x01 : 0x00);
+    return new Uint8Array([hdr, ...encodeVarLen(t.length + p.length), ...t, ...p]);
+  }
+  const PKT_PINGREQ = new Uint8Array([0xc0, 0x00]);
+  const PKT_DISCONNECT = new Uint8Array([0xe0, 0x00]);
+
+  function topicFor(rid) { return `wordrack/v1/room/${rid}`; }
+  function connectedBrokerCount() { let c = 0; sockets.forEach(s => { if (s.connected) c++; }); return c; }
+  function emitStatus() {
+    if (!onStatusCb) return;
+    const bCount = connectedBrokerCount();
+    let dcCount = 0;
+    peers.forEach(p => { if (p.dc && p.dc.readyState === 'open') dcCount++; });
+    onStatusCb({ active, isHost, roomId, bCount, dcCount, peerCount: peers.size });
+  }
+
+  function handleRawPacket(rawText, via) {
+    if (!active) return;
+    let pkt;
+    try { pkt = JSON.parse(rawText); } catch { return; }
+    if (!pkt || pkt.roomId !== roomId) return;
+    if (pkt.from === DEVICE_ID) return;
+    if (!sessionToken && pkt.type === 'STATE_SNAPSHOT' && pkt.sessionToken) {
+      sessionToken = pkt.sessionToken;
+      persistSession();
+    }
+    if (!sessionToken || pkt.sessionToken !== sessionToken) return;
+    if (pkt.msgId && markSeen(pkt.msgId)) return;
+
+    if (pkt.from) {
+      let peer = peers.get(pkt.from);
+      if (!peer) {
+        peer = { pc: null, dc: null, lastSeen: Date.now(), checkTimer: null };
+        peers.set(pkt.from, peer);
+        if (isHost) initiateWebRTC(pkt.from);
+      }
+      peer.lastSeen = Date.now();
+      if (peer.checkTimer) { clearTimeout(peer.checkTimer); peer.checkTimer = null; }
+    }
+    if (pkt.type === 'RTC_OFFER' && pkt.to === DEVICE_ID) { handleRtcOffer(pkt.from, pkt.sdp); return; }
+    if (pkt.type === 'RTC_ANSWER' && pkt.to === DEVICE_ID) { handleRtcAnswer(pkt.from, pkt.sdp); return; }
+    if (pkt.type === 'RTC_ICE' && pkt.to === DEVICE_ID) { handleRtcIce(pkt.from, pkt.candidate); return; }
+    if (pkt.type === 'PEER_PING') { sendPacket({ type: 'PEER_PONG', to: pkt.from }); return; }
+    if (pkt.type === 'PEER_PONG') return;
+    if (pkt.type === 'PEER_LEAVE') { dropPeer(pkt.from, true); return; }
+    if (onPacketCb) onPacketCb(pkt, via);
+  }
+
+  async function initiateWebRTC(peerId) {
+    const p = peers.get(peerId);
+    if (!p || p.pc) return;
+    try {
+      const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+      p.pc = pc;
+      const dc = pc.createDataChannel('wordrack', { ordered: true });
+      wireDataChannel(peerId, dc);
+      pc.onicecandidate = (e) => { if (e.candidate) sendPacket({ type: 'RTC_ICE', to: peerId, candidate: e.candidate }, false, true); };
+      pc.oniceconnectionstatechange = () => onIceState(peerId, pc.iceConnectionState);
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      sendPacket({ type: 'RTC_OFFER', to: peerId, sdp: offer }, false, true);
+    } catch {}
+  }
+  async function handleRtcOffer(peerId, sdp) {
+    let p = peers.get(peerId);
+    if (!p) { p = { pc: null, dc: null, lastSeen: Date.now(), checkTimer: null }; peers.set(peerId, p); }
+    try {
+      if (p.pc) p.pc.close();
+      const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+      p.pc = pc;
+      pc.ondatachannel = (e) => wireDataChannel(peerId, e.channel);
+      pc.onicecandidate = (e) => { if (e.candidate) sendPacket({ type: 'RTC_ICE', to: peerId, candidate: e.candidate }, false, true); };
+      pc.oniceconnectionstatechange = () => onIceState(peerId, pc.iceConnectionState);
+      await pc.setRemoteDescription(new RTCSessionDescription(sdp));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      sendPacket({ type: 'RTC_ANSWER', to: peerId, sdp: answer }, false, true);
+    } catch {}
+  }
+  async function handleRtcAnswer(peerId, sdp) {
+    const p = peers.get(peerId);
+    if (!p || !p.pc) return;
+    try { await p.pc.setRemoteDescription(new RTCSessionDescription(sdp)); } catch {}
+  }
+  async function handleRtcIce(peerId, cand) {
+    const p = peers.get(peerId);
+    if (!p || !p.pc) return;
+    try { await p.pc.addIceCandidate(new RTCIceCandidate(cand)); } catch {}
+  }
+  function wireDataChannel(peerId, dc) {
+    const p = peers.get(peerId);
+    if (!p) return;
+    p.dc = dc;
+    dc.onopen = () => emitStatus();
+    dc.onclose = () => { emitStatus(); probePeer(peerId); };
+    dc.onmessage = (e) => handleRawPacket(e.data, 'webrtc');
+  }
+  function onIceState(peerId, st) {
+    if (st === 'disconnected' || st === 'failed' || st === 'closed') probePeer(peerId);
+    emitStatus();
+  }
+  function probePeer(peerId) {
+    const p = peers.get(peerId);
+    if (!p || p.checkTimer) return;
+    sendPacket({ type: 'PEER_PING', to: peerId }, false, true);
+    p.checkTimer = setTimeout(() => { if (Date.now() - p.lastSeen > 5000) dropPeer(peerId, true); }, 5200);
+  }
+  function dropPeer(peerId, notify) {
+    const p = peers.get(peerId);
+    if (p) {
+      if (p.checkTimer) clearTimeout(p.checkTimer);
+      try { if (p.dc) p.dc.close(); } catch {}
+      try { if (p.pc) p.pc.close(); } catch {}
+      peers.delete(peerId);
+    }
+    emitStatus();
+    if (notify && onPeerLeaveCb) onPeerLeaveCb(peerId);
+  }
+
+  function connectBroker(broker) {
+    if (!active) return;
+    const entry = { ws: null, connected: false, pingTimer: null, pongTimer: null, retryMs: 1200, closed: false, buf: new Uint8Array(0) };
+    sockets.set(broker.url, entry);
+
+    function open() {
+      if (!active || entry.closed) return;
+      let ws;
+      try { ws = new WebSocket(broker.url, 'mqtt'); } catch { scheduleRetry(); return; }
+      ws.binaryType = 'arraybuffer';
+      entry.ws = ws;
+      ws.onopen = () => {
+        if (!active || entry.closed) { ws.close(); return; }
+        const cid = 'wr_' + DEVICE_ID.slice(-6) + '_' + Math.random().toString(36).slice(2, 6);
+        const lwt = JSON.stringify({ type: 'PEER_LEAVE', roomId, sessionToken: sessionToken || '', from: DEVICE_ID, msgId: randToken(8) });
+        ws.send(pktConnect(cid, topicFor(roomId), lwt));
+      };
+      ws.onmessage = (ev) => {
+        const chunk = new Uint8Array(ev.data);
+        const merged = new Uint8Array(entry.buf.length + chunk.length);
+        merged.set(entry.buf, 0); merged.set(chunk, entry.buf.length);
+        entry.buf = merged;
+        parseMqttBuffer(entry);
+      };
+      ws.onclose = () => {
+        entry.connected = false;
+        clearInterval(entry.pingTimer); clearTimeout(entry.pongTimer);
+        emitStatus(); scheduleRetry();
+      };
+      ws.onerror = () => { try { ws.close(); } catch {} };
+    }
+    function scheduleRetry() {
+      if (!active || entry.closed) return;
+      const wait = entry.retryMs;
+      entry.retryMs = Math.min(entry.retryMs * 1.8, 12000);
+      setTimeout(open, wait);
+    }
+    function parseMqttBuffer(ent) {
+      while (ent.buf.length >= 2) {
+        const hdrByte = ent.buf[0];
+        const type = hdrByte >> 4;
+        const flags = hdrByte & 0x0f;
+        let mult = 1, remLen = 0, pos = 1, done = false;
+        while (pos < ent.buf.length) {
+          const b = ent.buf[pos++];
+          remLen += (b & 0x7f) * mult;
+          mult *= 128;
+          if ((b & 0x80) === 0) { done = true; break; }
+        }
+        if (!done || ent.buf.length < pos + remLen) return;
+        const body = ent.buf.slice(pos, pos + remLen);
+        ent.buf = ent.buf.slice(pos + remLen);
+
+        if (type === 2) {
+          ent.connected = true; ent.retryMs = 1200;
+          ent.ws.send(pktSubscribe(1, topicFor(roomId)));
+          clearInterval(ent.pingTimer);
+          ent.pingTimer = setInterval(() => {
+            if (ent.ws && ent.ws.readyState === 1) {
+              ent.ws.send(PKT_PINGREQ);
+              clearTimeout(ent.pongTimer);
+              ent.pongTimer = setTimeout(() => { try { ent.ws.close(); } catch {} }, 4000);
+            }
+          }, 10000);
+          emitStatus();
+          if (!isHost) sendPacket({ type: 'SYNC_REQ' }, false, true);
+        } else if (type === 13) {
+          clearTimeout(ent.pongTimer);
+        } else if (type === 3) {
+          const tLen = (body[0] << 8) | body[1];
+          const qos = (flags >> 1) & 0x03;
+          const pOff = 2 + tLen + (qos > 0 ? 2 : 0);
+          const payload = new TextDecoder().decode(body.slice(pOff));
+          handleRawPacket(payload, 'mqtt');
+        }
+      }
+    }
+    open();
+  }
+
+  if (bc) bc.onmessage = (e) => { if (typeof e.data === 'string') handleRawPacket(e.data, 'bc'); };
+
+  function sendPacket(payload, retain = false, mqttOnly = false) {
+    if (!active || !roomId) return;
+    const pkt = Object.assign({}, payload, { roomId, sessionToken: sessionToken || '', from: DEVICE_ID, msgId: randToken(10), at: Date.now() });
+    markSeen(pkt.msgId);
+    const raw = JSON.stringify(pkt);
+    if (bc) { try { bc.postMessage(raw); } catch {} }
+    if (!mqttOnly) peers.forEach(p => { if (p.dc && p.dc.readyState === 'open') { try { p.dc.send(raw); } catch {} } });
+    const pub = pktPublish(topicFor(roomId), raw, retain);
+    sockets.forEach(s => { if (s.connected && s.ws && s.ws.readyState === 1) { try { s.ws.send(pub); } catch {} } });
+  }
+  function persistSession() {
+    try { sessionStorage.setItem(SESSION_ROOM_KEY, JSON.stringify({ roomId, sessionToken, isHost, mySeatIdx })); } catch {}
+  }
+  function start(opts) {
+    stop(false);
+    active = true; isHost = Boolean(opts.isHost);
+    roomId = opts.roomId.toUpperCase();
+    sessionToken = opts.sessionToken || (isHost ? randToken(16) : null);
+    mySeatIdx = typeof opts.mySeatIdx === 'number' ? opts.mySeatIdx : (isHost ? 0 : -1);
+    persistSession();
+    BROKERS.forEach(connectBroker);
+    heartbeatTimer = setInterval(() => {
+      if (!active) return;
+      sendPacket({ type: 'PEER_PING' });
+      const now = Date.now();
+      peers.forEach((p, pid) => { if (now - p.lastSeen > 22000 && !p.checkTimer) probePeer(pid); });
+    }, 6000);
+    emitStatus();
+    return { roomId, sessionToken };
+  }
+  function stop(announce = true) {
+    if (active && announce) sendPacket({ type: 'PEER_LEAVE' }, false, true);
+    active = false;
+    clearInterval(heartbeatTimer); heartbeatTimer = null;
+    sockets.forEach(s => {
+      s.closed = true; clearInterval(s.pingTimer); clearTimeout(s.pongTimer);
+      try { if (s.ws && s.ws.readyState === 1) s.ws.send(PKT_DISCONNECT); } catch {}
+      try { if (s.ws) s.ws.close(); } catch {}
+    });
+    sockets.clear();
+    peers.forEach((p, pid) => dropPeer(pid, false));
+    peers.clear();
+    roomId = null; sessionToken = null; isHost = false;
+    try { sessionStorage.removeItem(SESSION_ROOM_KEY); } catch {}
+    emitStatus();
+  }
+
+  window.addEventListener('pagehide', () => { if (active) sendPacket({ type: 'PEER_LEAVE' }, false, true); });
+  window.addEventListener('beforeunload', () => { if (active) sendPacket({ type: 'PEER_LEAVE' }, false, true); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && active) sendPacket({ type: 'SYNC_REQ' }, false, true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && active) sendPacket({ type: 'SYNC_REQ' }, false, true); });
+
+  return {
+    start, stop, sendPacket,
+    setHandlers(onPkt, onSt, onLeave) { onPacketCb = onPkt; onStatusCb = onSt; onPeerLeaveCb = onLeave; },
+    getInfo() { return { active, isHost, roomId, sessionToken, mySeatIdx }; },
+    setMySeatIdx(idx) { mySeatIdx = idx; persistSession(); },
+    restoreSavedSession() { try { return JSON.parse(sessionStorage.getItem(SESSION_ROOM_KEY) || 'null'); } catch { return null; } }
+  };
+})();
+
+/* =========================================================
+   8. APPLICATION CONTROLLER, DUAL INPUT, TIMER & UI
+   ========================================================= */
+let state = null;
+let tentative = [];
+let selectedRackTileId = null;
+let cursor = null;
+let pendingBlankPlacement = null;
+let exchangeSelected = new Set();
+let botTimeout = null;
+let timerInterval = null;
+let lastWarnSec = -1;
+let passCurtainRevealedForTurn = -1;
+let qrStream = null, qrScanRaf = null, qrCollapsed = false;
+
+const cam = { scale: 1, tx: 0, ty: 0, baseSize: 360 };
+const setupDraft = {
+  playerCount: 2,
+  seats: [
+    { name: 'Player 1', isAI: false },
+    { name: 'WordBot', isAI: true },
+    { name: 'Player 3', isAI: false },
+    { name: 'Player 4', isAI: false }
+  ],
+  botDifficulty: 'club',
+  turnTimerSec: 0
+};
+
+let toastTimer = null;
+function showToast(msg, ms = 2600) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+const MODAL_STACK = [];
+function openModalById(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.add('open');
+  const idx = MODAL_STACK.indexOf(id);
+  if (idx >= 0) MODAL_STACK.splice(idx, 1);
+  MODAL_STACK.push(id);
+}
+function closeModalById(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.remove('open');
+  const idx = MODAL_STACK.indexOf(id);
+  if (idx >= 0) MODAL_STACK.splice(idx, 1);
+  if (id === 'joinGameModal') stopQrScanner();
+}
+function closeAllModals() { while (MODAL_STACK.length) closeModalById(MODAL_STACK[MODAL_STACK.length - 1]); }
+
+function isOnline() { return SyncLayer.getInfo().active; }
+function getLocalHumanCount() { return state ? state.players.filter(p => !p.isAI).length : 0; }
+function isSingleDevicePassAndPlay() { return Boolean(state && !isOnline() && getLocalHumanCount() >= 2); }
+
+function getViewedSeatIdx() {
+  if (!state) return 0;
+  if (isOnline()) {
+    const info = SyncLayer.getInfo();
+    if (info.mySeatIdx >= 0 && info.mySeatIdx < state.players.length) return info.mySeatIdx;
+    if (info.isHost) {
+      const act = state.players[state.activePlayerIndex];
+      if (act && !act.isAI && !act.claimedByDeviceId) return state.activePlayerIndex;
+    }
+    return info.mySeatIdx;
+  }
+  const act = state.players[state.activePlayerIndex];
+  if (act && !act.isAI) return state.activePlayerIndex;
+  const firstHuman = state.players.findIndex(p => !p.isAI);
+  return firstHuman >= 0 ? firstHuman : 0;
+}
+
+function canLocalControlActiveTurn() {
+  if (!state || state.gameStatus !== 'active') return false;
+  const act = state.players[state.activePlayerIndex];
+  if (!act || act.isAI) return false;
+  if (!isOnline()) return true;
+  const info = SyncLayer.getInfo();
+  if (info.mySeatIdx === state.activePlayerIndex) return true;
+  if (info.isHost && !act.claimedByDeviceId) return true;
+  return false;
+}
+
+function saveLocalState() {
+  if (!state || isOnline()) return;
+  try { localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state)); } catch {}
+}
+function broadcastState(retain = true) {
+  if (!state || !isOnline()) return;
+  const wireState = deepClone(state);
+  if (wireState.undoStack && wireState.undoStack.length > 5) wireState.undoStack = wireState.undoStack.slice(-5);
+  SyncLayer.sendPacket({ type: 'STATE_SNAPSHOT', state: wireState }, retain);
+}
+
+function fitBoardSize() {
+  const rect = $('boardStage').getBoundingClientRect();
+  cam.baseSize = Math.floor(Math.max(240, Math.min(rect.width - 12, rect.height - 12, 620)));
+  const grid = $('boardGrid');
+  grid.style.width = cam.baseSize + 'px';
+  grid.style.height = cam.baseSize + 'px';
+  applyCameraTransform();
+}
+function applyCameraTransform() {
+  const maxPan = Math.max(0, (cam.scale - 1) * cam.baseSize * 0.52);
+  cam.tx = Math.max(-maxPan, Math.min(maxPan, cam.tx));
+  cam.ty = Math.max(-maxPan, Math.min(maxPan, cam.ty));
+  $('boardInner').style.transform = `translate3d(${cam.tx.toFixed(1)}px, ${cam.ty.toFixed(1)}px, 0) scale(${cam.scale.toFixed(3)})`;
+  $('btnFitBoard').style.display = cam.scale > 1.05 ? 'inline-flex' : 'none';
+}
+function resetCamera() { cam.scale = 1; cam.tx = 0; cam.ty = 0; applyCameraTransform(); }
+
+function pushUndoSnapshot(canUndo) {
+  const snap = deepClone(state);
+  snap.undoStack = [];
+  state.undoStack.push({
+    commitSeq: state.commitSeq, turnSeq: state.turnSeq, activePlayerIndex: state.activePlayerIndex,
+    committedByDeviceId: DEVICE_ID, canUndo: Boolean(canUndo), stateSnapshot: snap
+  });
+  if (state.undoStack.length > 10) state.undoStack.shift();
+}
+
+function advanceTurn(isZeroScore, moveEvent) {
+  state.commitSeq++;
+  state.turnSeq = 0;
+  state.updatedAt = Date.now();
+  state.lastMoveEvent = moveEvent;
+  if (moveEvent) state.moveHistory.push(moveEvent);
+  if (isZeroScore) state.consecutivePasses++; else state.consecutivePasses = 0;
+
+  const p = state.players[state.activePlayerIndex];
+  const emptied = state.tileBag.length === 0 && p.rack.length === 0;
+  const stalemated = state.consecutivePasses >= 6;
+  if (emptied || stalemated) { finishGame(emptied ? state.activePlayerIndex : -1); return; }
+
+  state.activePlayerIndex = (state.activePlayerIndex + 1) % state.players.length;
+  state.turnDeadlineAt = state.turnTimerSec > 0 ? Date.now() + state.turnTimerSec * 1000 : null;
+  lastWarnSec = -1;
+  saveLocalState();
+  broadcastState(true);
+  renderAll();
+  checkPassCurtain();
+  scheduleBotIfNeeded();
+}
+
+function finishGame(finisherIdx) {
+  state.gameStatus = 'finished';
+  state.turnDeadlineAt = null;
+  let bonusAdded = 0;
+  for (let i = 0; i < state.players.length; i++) {
+    const remPts = state.players[i].rack.reduce((s, t) => s + (t.isBlank ? 0 : t.points), 0);
+    if (finisherIdx >= 0 && i !== finisherIdx) { state.players[i].score -= remPts; bonusAdded += remPts; }
+    else if (finisherIdx < 0) state.players[i].score -= remPts;
+  }
+  if (finisherIdx >= 0) state.players[finisherIdx].score += bonusAdded;
+  state.updatedAt = Date.now();
+  saveLocalState();
+  broadcastState(true);
+  renderAll();
+  SFX.win();
+  showGameOverModal(finisherIdx);
+}
+
+function commitTentativePlay() {
+  if (!canLocalControlActiveTurn()) return;
+  const ev = evaluatePlacement(state.board, tentative);
+  if (!ev.valid) { SFX.error(); showToast(ev.reason); return; }
+  executePlayForSeat(state.activePlayerIndex, tentative, ev);
+}
+
+function executePlayForSeat(seatIdx, placements, ev) {
+  pushUndoSnapshot(false);
+  const player = state.players[seatIdx];
+  const usedIds = new Set(placements.map(p => p.tile.id));
+  const turnNum = state.moveHistory.length + 1;
+  for (const p of placements) {
+    state.board[p.r][p.c] = {
+      id: p.tile.id, letter: p.tile.letter, points: p.tile.points, isBlank: p.tile.isBlank,
+      assignedLetter: p.tile.isBlank ? p.tile.assignedLetter : p.tile.letter,
+      placedTurn: turnNum, placedBy: player.id
+    };
+  }
+  player.rack = player.rack.filter(t => !usedIds.has(t.id));
+  player.rack.push(...drawFromBag(state.tileBag, RACK_SIZE - player.rack.length));
+  player.score += ev.score;
+
+  const moveEvent = {
+    turn: turnNum, playerId: player.id, playerName: player.name, type: 'play',
+    words: ev.words.map(w => w.word), points: ev.score, bingoBonus: ev.bingoBonus,
+    tilesPlaced: placements.map(p => ({ r: p.r, c: p.c, letter: p.tile.isBlank ? p.tile.assignedLetter : p.tile.letter })),
+    commitSeq: state.commitSeq + 1, at: Date.now()
+  };
+  tentative = []; selectedRackTileId = null; cursor = null;
+  if (ev.bingoBonus) { SFX.bingo(); showToast(`${player.name} played ${moveEvent.words[0]} for +${ev.score} pts (+50 Bonus!)`, 3200); }
+  else { SFX.wordValid(); showToast(`${player.name} played ${moveEvent.words.join(', ')} (+${ev.score} pts)`); }
+  advanceTurn(false, moveEvent);
+}
+
+function executeExchangeForSeat(seatIdx, tileIds) {
+  if (state.tileBag.length < RACK_SIZE || tileIds.length === 0) return;
+  pushUndoSnapshot(false);
+  const player = state.players[seatIdx];
+  const swapSet = new Set(tileIds);
+  const returning = player.rack.filter(t => swapSet.has(t.id));
+  player.rack = player.rack.filter(t => !swapSet.has(t.id));
+  player.rack.push(...drawFromBag(state.tileBag, returning.length));
+  state.tileBag.push(...returning);
+  for (let i = state.tileBag.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = state.tileBag[i]; state.tileBag[i] = state.tileBag[j]; state.tileBag[j] = tmp;
+  }
+  const moveEvent = {
+    turn: state.moveHistory.length + 1, playerId: player.id, playerName: player.name, type: 'exchange',
+    words: [], points: 0, bingoBonus: 0, tilesPlaced: [], swappedCount: returning.length,
+    commitSeq: state.commitSeq + 1, at: Date.now()
+  };
+  tentative = []; selectedRackTileId = null; cursor = null;
+  SFX.shuffle();
+  showToast(`${player.name} swapped ${returning.length} tile${returning.length > 1 ? 's' : ''}`);
+  advanceTurn(true, moveEvent);
+}
+
+function executePassForSeat(seatIdx, reasonLabel = 'passed') {
+  pushUndoSnapshot(true);
+  const player = state.players[seatIdx];
+  const moveEvent = {
+    turn: state.moveHistory.length + 1, playerId: player.id, playerName: player.name,
+    type: reasonLabel === 'timed out' ? 'timeout' : 'pass',
+    words: [], points: 0, bingoBonus: 0, tilesPlaced: [],
+    commitSeq: state.commitSeq + 1, at: Date.now()
+  };
+  tentative = []; selectedRackTileId = null; cursor = null;
+  SFX.recall();
+  showToast(`${player.name} ${reasonLabel}`);
+  advanceTurn(true, moveEvent);
+}
+
+function canLocalUndo() {
+  if (!state || state.gameStatus !== 'active' || !state.undoStack || state.undoStack.length === 0) return false;
+  const top = state.undoStack[state.undoStack.length - 1];
+  if (!top.canUndo) return false;
+  if (isOnline() && top.committedByDeviceId !== DEVICE_ID) return false;
+  return true;
+}
+
+function performUndo() {
+  if (!canLocalUndo()) return;
+  clearTimeout(botTimeout);
+  const top = state.undoStack.pop();
+  const prev = top.stateSnapshot;
+  prev.commitSeq = state.commitSeq + 1;
+  prev.undoStack = state.undoStack;
+  prev.updatedAt = Date.now();
+  prev.turnDeadlineAt = prev.turnTimerSec > 0 ? Date.now() + prev.turnTimerSec * 1000 : null;
+  state = prev;
+  tentative = []; selectedRackTileId = null; cursor = null;
+  SFX.recall();
+  showToast('Undid last pass');
+  saveLocalState();
+  broadcastState(true);
+  renderAll();
+}
+
+function scheduleBotIfNeeded() {
+  clearTimeout(botTimeout);
+  if (!state || state.gameStatus !== 'active') return;
+  const act = state.players[state.activePlayerIndex];
+  if (!act || !act.isAI) return;
+  if (isOnline() && !SyncLayer.getInfo().isHost) return;
+
+  const botSeat = state.activePlayerIndex;
+  const startCommit = state.commitSeq;
+  $('statusMsg').textContent = `${act.name} is thinking…`;
+  $('statusMsg').className = '';
+
+  botTimeout = setTimeout(() => {
+    if (!state || state.gameStatus !== 'active' || state.commitSeq !== startCommit || state.activePlayerIndex !== botSeat) return;
+    const action = WordBot.chooseAction(state, botSeat);
+    if (action.type === 'play') {
+      const stepMs = Math.max(110, Math.floor(950 / Math.max(1, action.placements.length)));
+      let i = 0;
+      function revealNext() {
+        if (!state || state.gameStatus !== 'active' || state.commitSeq !== startCommit) return;
+        if (i < action.placements.length) {
+          const p = action.placements[i++];
+          const cellEl = $('boardGrid').children[p.r * 15 + p.c];
+          if (cellEl) { cellEl.innerHTML = renderTileHtml(p.tile, 'tentative anim-pop'); SFX.place(); }
+          botTimeout = setTimeout(revealNext, stepMs);
+        } else {
+          botTimeout = setTimeout(() => {
+            if (!state || state.gameStatus !== 'active' || state.commitSeq !== startCommit) return;
+            executePlayForSeat(botSeat, action.placements, action.eval);
+          }, 180);
+        }
+      }
+      revealNext();
+    } else if (action.type === 'exchange') executeExchangeForSeat(botSeat, action.tileIds);
+    else executePassForSeat(botSeat, 'passed');
+  }, 420);
+}
+
+function startTimerLoop() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const pill = $('timerPill');
+    if (!state || state.gameStatus !== 'active' || !state.turnTimerSec || !state.turnDeadlineAt) {
+      pill.classList.remove('visible', 'warn', 'crit');
+      return;
+    }
+    const remMs = Math.max(0, state.turnDeadlineAt - Date.now());
+    const remSec = Math.ceil(remMs / 1000);
+    pill.textContent = `${Math.floor(remSec / 60)}:${remSec % 60 < 10 ? '0' : ''}${remSec % 60}`;
+    pill.classList.add('visible');
+    pill.classList.toggle('warn', remSec <= 20 && remSec > 10);
+    pill.classList.toggle('crit', remSec <= 10);
+    if (remSec <= 5 && remSec > 0 && remSec !== lastWarnSec && canLocalControlActiveTurn()) { lastWarnSec = remSec; SFX.tick(); }
+    if (remMs <= 0) {
+      const isHostFallback = isOnline() && SyncLayer.getInfo().isHost && (Date.now() - state.turnDeadlineAt > 1500);
+      if (canLocalControlActiveTurn() || isHostFallback) executePassForSeat(state.activePlayerIndex, 'timed out');
+    }
+  }, 250);
+}
+
+function checkPassCurtain() {
+  const curtain = $('privacyCurtain');
+  if (!isSingleDevicePassAndPlay() || !state || state.gameStatus !== 'active') { curtain.classList.remove('open'); return; }
+  const act = state.players[state.activePlayerIndex];
+  if (act.isAI || passCurtainRevealedForTurn === state.commitSeq) { curtain.classList.remove('open'); return; }
+  $('curtainTitle').textContent = `Pass to ${act.name}`;
+  $('curtainSub').textContent = state.lastMoveEvent
+    ? `Last turn: ${state.lastMoveEvent.playerName} ${state.lastMoveEvent.type === 'play' ? `played ${state.lastMoveEvent.words.join(', ')} (+${state.lastMoveEvent.points})` : state.lastMoveEvent.type}.`
+    : 'Keep tile racks hidden while handing over the device.';
+  curtain.classList.add('open');
+}
+
+function renderTileHtml(tile, extraClass = '') {
+  const ch = tile.isBlank ? (tile.assignedLetter || '★') : tile.letter;
+  const pts = tile.isBlank ? '0' : String(tile.points);
+  return `<div class="tile${tile.isBlank ? ' is-blank' : ''} ${extraClass}"><span class="t-letter">${ch}</span><span class="t-pts">${pts}</span></div>`;
+}
+function buildBoardDom() {
+  const grid = $('boardGrid');
+  grid.innerHTML = '';
+  for (let r = 0; r < BOARD_SIZE; r++) for (let c = 0; c < BOARD_SIZE; c++) {
+    const div = document.createElement('div');
+    const b = BONUS_GRID[r][c];
+    div.className = 'cell' + (b ? ' b-' + b : '');
+    div.dataset.r = r; div.dataset.c = c;
+    div.textContent = BONUS_LABEL[b];
+    grid.appendChild(div);
+  }
+}
+
+function renderAll() { if (!state) return; renderHud(); renderBoard(); renderRackAndActions(); }
+
+function renderHud() {
+  const info = SyncLayer.getInfo();
+  $('syncLabel').textContent = info.active ? info.roomId : (isSingleDevicePassAndPlay() ? 'Pass' : 'Local');
+  $('syncDot').className = info.active ? 'sync-dot online' : 'sync-dot';
+  $('scoreStripBtn').innerHTML = state.players.map((p, i) => {
+    const act = (i === state.activePlayerIndex && state.gameStatus === 'active') ? ' active-turn' : '';
+    return `<span class="score-chip${act}">${p.isAI ? '🤖' : ''}${escapeHtml(p.name)} <span class="sc-pts">${p.score}</span></span>`;
+  }).join('');
+  $('bagBadge').textContent = `Bag: ${state.tileBag.length}`;
+  $('btnUndo').disabled = !canLocalUndo();
+  const ovBtn = $('btnOverrideTurn');
+  const act = state.players[state.activePlayerIndex];
+  const showOverride = isOnline() && info.isHost && state.gameStatus === 'active' && act && !act.isAI && act.claimedByDeviceId && act.claimedByDeviceId !== DEVICE_ID;
+  ovBtn.classList.toggle('visible', Boolean(showOverride));
+  if (showOverride) ovBtn.textContent = `Pass for ${act.name}`;
+}
+
+function renderBoard() {
+  const cells = $('boardGrid').children;
+  const tentMap = new Map();
+  tentative.forEach((p, idx) => tentMap.set(p.r * 15 + p.c, { p, idx }));
+  const lastSet = new Set();
+  if (state.lastMoveEvent && state.lastMoveEvent.tilesPlaced) state.lastMoveEvent.tilesPlaced.forEach(t => lastSet.add(t.r * 15 + t.c));
+
+  for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) {
+    const idx = r * 15 + c;
+    const cell = cells[idx];
+    const b = BONUS_GRID[r][c];
+    cell.classList.remove('cursor-active', 'drop-hover');
+    const committed = state.board[r][c];
+    const tent = tentMap.get(idx);
+    if (committed) cell.innerHTML = renderTileHtml(committed, lastSet.has(idx) ? 'last-move' : '');
+    else if (tent) cell.innerHTML = renderTileHtml(tent.p.tile, 'tentative');
+    else {
+      cell.textContent = BONUS_LABEL[b];
+      if (cursor && cursor.r === r && cursor.c === c && canLocalControlActiveTurn()) {
+        cell.classList.add('cursor-active');
+        const arr = document.createElement('span');
+        arr.className = 'cursor-arrow';
+        arr.textContent = cursor.dir === 'H' ? '→' : '↓';
+        cell.appendChild(arr);
+      }
+    }
+  }
+
+  const pill = $('liveScorePill'), statusEl = $('statusMsg'), playBtn = $('btnPlay');
+  if (state.gameStatus === 'finished') {
+    pill.className = ''; statusEl.textContent = 'Game finished — tap Scoreboard or New Game.'; statusEl.className = 'valid';
+    playBtn.disabled = true; playBtn.textContent = 'Play'; playBtn.classList.remove('ready');
+    return;
+  }
+  if (tentative.length > 0 && canLocalControlActiveTurn()) {
+    const ev = evaluatePlacement(state.board, tentative);
+    const lastP = tentative[tentative.length - 1];
+    const cellSize = cam.baseSize / 15;
+    pill.style.left = Math.min(cam.baseSize - 34, (lastP.c + 0.72) * cellSize + 6) + 'px';
+    pill.style.top = Math.max(4, (lastP.r - 0.32) * cellSize + 6) + 'px';
+    if (ev.valid) {
+      pill.textContent = `+${ev.score}${ev.bingoBonus ? ' ★' : ''}`;
+      pill.className = 'valid'; statusEl.textContent = ev.reason; statusEl.className = 'valid';
+      playBtn.disabled = false; playBtn.textContent = `Play (+${ev.score})`; playBtn.classList.add('ready');
+    } else {
+      pill.textContent = '!'; pill.className = 'invalid'; statusEl.textContent = ev.reason; statusEl.className = 'error';
+      playBtn.disabled = true; playBtn.textContent = 'Play'; playBtn.classList.remove('ready');
+    }
+  } else {
+    pill.className = ''; playBtn.disabled = true; playBtn.textContent = 'Play'; playBtn.classList.remove('ready');
+    const act = state.players[state.activePlayerIndex];
+    if (canLocalControlActiveTurn()) {
+      statusEl.textContent = cursor ? `Typing ${cursor.dir === 'H' ? 'Across (→)' : 'Down (↓)'} — tap tiles or type letters` : `${act.name}'s turn — drag or tap tiles onto the board`;
+    } else statusEl.textContent = act.isAI ? `${act.name} is thinking…` : `Waiting for ${act.name}…`;
+    statusEl.className = '';
+  }
+}
+
+function renderRackAndActions() {
+  const tray = $('rackTray');
+  tray.innerHTML = '';
+  const seatIdx = getViewedSeatIdx();
+  const canPlay = canLocalControlActiveTurn();
+  const placedIds = new Set(tentative.map(p => p.tile.id));
+  if (seatIdx < 0 || seatIdx >= state.players.length) {
+    tray.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:13px;font-weight:700;color:#fff;">Watching as Spectator</div>`;
+  } else {
+    const rack = state.players[seatIdx].rack;
+    for (let i = 0; i < RACK_SIZE; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'rack-slot'; slot.dataset.slot = i;
+      const tile = rack[i];
+      if (tile && !placedIds.has(tile.id)) {
+        const el = document.createElement('div');
+        el.className = 'rack-tile' + (tile.isBlank ? ' is-blank' : '') + (selectedRackTileId === tile.id ? ' selected' : '') + (!canPlay ? ' disabled-rack' : '');
+        el.dataset.tileId = tile.id; el.dataset.slot = i;
+        el.innerHTML = `<span class="t-letter">${tile.isBlank ? '★' : tile.letter}</span><span class="t-pts">${tile.isBlank ? '0' : tile.points}</span>`;
+        slot.appendChild(el);
+      }
+      tray.appendChild(slot);
+    }
+  }
+  $('btnRecall').disabled = tentative.length === 0 || !canPlay;
+  $('btnShuffle').disabled = seatIdx < 0 || state.gameStatus !== 'active';
+  $('btnSwap').disabled = !canPlay || state.tileBag.length < RACK_SIZE;
+  $('btnPass').disabled = !canPlay;
+}
+
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+function getActiveRackTileById(tileId) { const idx = getViewedSeatIdx(); return idx >= 0 ? (state.players[idx].rack.find(t => t.id === tileId) || null) : null; }
+
+function placeTileAt(tile, r, c) {
+  if (!canLocalControlActiveTurn()) return false;
+  if (state.board[r][c] || tentative.some(p => p.r === r && p.c === c)) return false;
+  if (tile.isBlank && !tile.assignedLetter) {
+    pendingBlankPlacement = { r, c, tile: Object.assign({}, tile), editIdx: -1 };
+    openBlankPicker(false);
+    return true;
+  }
+  tentative.push({ r, c, tile: Object.assign({}, tile) });
+  selectedRackTileId = null;
+  SFX.place();
+  if (cursor && cursor.r === r && cursor.c === c) advanceCursor();
+  renderBoard(); renderRackAndActions();
+  return true;
+}
+function advanceCursor() {
+  if (!cursor) return;
+  const dr = cursor.dir === 'V' ? 1 : 0, dc = cursor.dir === 'H' ? 1 : 0;
+  let nr = cursor.r + dr, nc = cursor.c + dc;
+  while (nr < 15 && nc < 15 && (state.board[nr][nc] || tentative.some(p => p.r === nr && p.c === nc))) { nr += dr; nc += dc; }
+  if (nr < 15 && nc < 15) { cursor.r = nr; cursor.c = nc; } else cursor = null;
+}
+function openBlankPicker(isEditing) {
+  const grid = $('blankAzGrid');
+  if (!grid.children.length) {
+    for (let i = 0; i < 26; i++) {
+      const ch = String.fromCharCode(65 + i);
+      const b = document.createElement('button');
+      b.className = 'az-btn'; b.textContent = ch; b.dataset.ch = ch;
+      grid.appendChild(b);
+    }
+  }
+  $('btnBlankReturn').style.display = isEditing ? '' : 'none';
+  openModalById('blankPickerModal');
+}
+
+/* ---------- Dual Input: Drag, Tap, Cursor, Pinch-Zoom & Pan ---------- */
+let dragState = null;
+const activePointers = new Map();
+let pinchStartDist = 0, pinchStartScale = 1, panStart = null, lastTapBoard = { at: 0, x: 0, y: 0 };
+
+function cellFromClientXY(x, y) {
+  const rect = $('boardGrid').getBoundingClientRect();
+  if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return null;
+  const c = Math.floor(((x - rect.left) / rect.width) * 15);
+  const r = Math.floor(((y - rect.top) / rect.height) * 15);
+  return (r >= 0 && r < 15 && c >= 0 && c < 15) ? { r, c } : null;
+}
+function startTilePointer(e, sourceType, tile, extra) {
+  if (!canLocalControlActiveTurn() && sourceType === 'board') return;
+  dragState = { pointerId: e.pointerId, sourceType, tile, extra, startX: e.clientX, startY: e.clientY, isTouch: e.pointerType === 'touch', dragging: false, hoverCell: null };
+}
+
+window.addEventListener('pointermove', (e) => {
+  if (dragState && e.pointerId === dragState.pointerId) {
+    if (!dragState.dragging && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 10) {
+      dragState.dragging = true;
+      const ghost = $('dragGhost');
+      const ch = dragState.tile.isBlank ? (dragState.tile.assignedLetter || '★') : dragState.tile.letter;
+      ghost.innerHTML = `<div class="rack-tile${dragState.tile.isBlank ? ' is-blank' : ''}"><span class="t-letter">${ch}</span><span class="t-pts">${dragState.tile.isBlank ? '0' : dragState.tile.points}</span></div>`;
+      ghost.style.display = 'block';
+      if (dragState.sourceType === 'rack') {
+        const src = $('rackTray').querySelector(`[data-tile-id="${dragState.tile.id}"]`);
+        if (src) src.classList.add('dragging-source');
+      }
+    }
+    if (dragState.dragging) {
+      const gx = e.clientX, gy = e.clientY + (dragState.isTouch ? -48 : 0);
+      $('dragGhost').style.left = gx + 'px'; $('dragGhost').style.top = gy + 'px';
+      if (dragState.hoverCell) {
+        const prevEl = $('boardGrid').children[dragState.hoverCell.r * 15 + dragState.hoverCell.c];
+        if (prevEl) prevEl.classList.remove('drop-hover');
+        dragState.hoverCell = null;
+      }
+      if (canLocalControlActiveTurn()) {
+        const hit = cellFromClientXY(gx, gy);
+        if (hit && !state.board[hit.r][hit.c] && !tentative.some((p, i) => !(dragState.sourceType === 'board' && i === dragState.extra) && p.r === hit.r && p.c === hit.c)) {
+          dragState.hoverCell = hit;
+          $('boardGrid').children[hit.r * 15 + hit.c].classList.add('drop-hover');
+        }
+      }
+    }
+    return;
+  }
+  if (activePointers.has(e.pointerId)) {
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (pinchStartDist > 0) { cam.scale = Math.max(1, Math.min(2.6, pinchStartScale * (dist / pinchStartDist))); applyCameraTransform(); }
+    } else if (activePointers.size === 1 && panStart && cam.scale > 1.02) {
+      const dx = e.clientX - panStart.x, dy = e.clientY - panStart.y;
+      if (Math.hypot(dx, dy) > 6) panStart.moved = true;
+      cam.tx = panStart.tx + dx; cam.ty = panStart.ty + dy;
+      applyCameraTransform();
+    }
+  }
+});
+
+window.addEventListener('pointerup', (e) => {
+  if (dragState && e.pointerId === dragState.pointerId) {
+    const ds = dragState; dragState = null;
+    $('dragGhost').style.display = 'none';
+    if (ds.hoverCell) {
+      const el = $('boardGrid').children[ds.hoverCell.r * 15 + ds.hoverCell.c];
+      if (el) el.classList.remove('drop-hover');
+    }
+    if (ds.dragging) {
+      if (ds.hoverCell && canLocalControlActiveTurn()) {
+        if (ds.sourceType === 'board') {
+          tentative[ds.extra].r = ds.hoverCell.r; tentative[ds.extra].c = ds.hoverCell.c;
+          SFX.place(); renderBoard(); renderRackAndActions();
+        } else placeTileAt(ds.tile, ds.hoverCell.r, ds.hoverCell.c);
+        return;
+      }
+      const rackRect = $('rackTray').getBoundingClientRect();
+      if (ds.sourceType === 'board') {
+        tentative.splice(ds.extra, 1); SFX.recall(); renderBoard(); renderRackAndActions(); return;
+      } else if (e.clientY >= rackRect.top - 24) {
+        const seatIdx = getViewedSeatIdx();
+        if (seatIdx >= 0) {
+          const rack = state.players[seatIdx].rack;
+          const targetSlot = Math.max(0, Math.min(rack.length - 1, Math.floor(((e.clientX - rackRect.left) / rackRect.width) * RACK_SIZE)));
+          const fromIdx = rack.findIndex(t => t.id === ds.tile.id);
+          if (fromIdx >= 0 && targetSlot !== fromIdx) { const [moved] = rack.splice(fromIdx, 1); rack.splice(targetSlot, 0, moved); SFX.tap(); }
+        }
+      }
+      renderRackAndActions();
+      return;
+    }
+    if (ds.sourceType === 'rack') {
+      if (!canLocalControlActiveTurn()) return;
+      if (cursor) placeTileAt(ds.tile, cursor.r, cursor.c);
+      else { selectedRackTileId = (selectedRackTileId === ds.tile.id) ? null : ds.tile.id; SFX.tap(); renderRackAndActions(); }
+    } else if (ds.sourceType === 'board') {
+      const item = tentative[ds.extra];
+      if (item.tile.isBlank) { pendingBlankPlacement = { r: item.r, c: item.c, tile: item.tile, editIdx: ds.extra }; openBlankPicker(true); }
+      else { tentative.splice(ds.extra, 1); SFX.recall(); renderBoard(); renderRackAndActions(); }
+    }
+    return;
+  }
+  if (activePointers.has(e.pointerId)) {
+    const wasMoved = panStart && panStart.moved;
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) pinchStartDist = 0;
+    if (activePointers.size === 0) { if (!wasMoved) handleBoardTap(e.clientX, e.clientY); panStart = null; }
+  }
+});
+
+window.addEventListener('pointercancel', (e) => {
+  if (dragState && e.pointerId === dragState.pointerId) { dragState = null; $('dragGhost').style.display = 'none'; renderBoard(); renderRackAndActions(); }
+  activePointers.delete(e.pointerId);
+  if (activePointers.size === 0) panStart = null;
+});
+
+function handleBoardTap(clientX, clientY) {
+  const hit = cellFromClientXY(clientX, clientY);
+  if (!hit) return;
+  const now = Date.now();
+  const isDbl = (now - lastTapBoard.at < 300) && Math.hypot(clientX - lastTapBoard.x, clientY - lastTapBoard.y) < 28;
+  lastTapBoard = { at: now, x: clientX, y: clientY };
+  if (state.board[hit.r][hit.c]) {
+    if (isDbl) { if (cam.scale > 1.1) resetCamera(); else { cam.scale = 1.9; applyCameraTransform(); } }
+    return;
+  }
+  if (tentative.some(p => p.r === hit.r && p.c === hit.c) || !canLocalControlActiveTurn()) return;
+  if (selectedRackTileId) { const tile = getActiveRackTileById(selectedRackTileId); if (tile) placeTileAt(tile, hit.r, hit.c); return; }
+  if (cursor && cursor.r === hit.r && cursor.c === hit.c) cursor.dir = cursor.dir === 'H' ? 'V' : 'H';
+  else cursor = { r: hit.r, c: hit.c, dir: 'H' };
+  SFX.tap(); renderBoard();
+}
+
+$('rackTray').addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.rack-tile');
+  if (!el) return;
+  const tile = getActiveRackTileById(el.dataset.tileId);
+  if (!tile) return;
+  e.preventDefault();
+  startTilePointer(e, 'rack', tile, Number(el.dataset.slot));
+});
+$('boardStage').addEventListener('pointerdown', (e) => {
+  const hit = cellFromClientXY(e.clientX, e.clientY);
+  if (hit && activePointers.size === 0) {
+    const tIdx = tentative.findIndex(p => p.r === hit.r && p.c === hit.c);
+    if (tIdx >= 0 && canLocalControlActiveTurn()) { e.preventDefault(); startTilePointer(e, 'board', tentative[tIdx].tile, tIdx); return; }
+  }
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 2) {
+    const pts = Array.from(activePointers.values());
+    pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    pinchStartScale = cam.scale; panStart = null;
+  } else if (activePointers.size === 1) panStart = { x: e.clientX, y: e.clientY, tx: cam.tx, ty: cam.ty, moved: false };
+});
+$('boardStage').addEventListener('wheel', (e) => {
+  e.preventDefault();
+  cam.scale = Math.max(1, Math.min(2.6, cam.scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+  applyCameraTransform();
+}, { passive: false });
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (MODAL_STACK.length > 0) { e.preventDefault(); closeModalById(MODAL_STACK[MODAL_STACK.length - 1]); return; }
+    if (tentative.length > 0) { e.preventDefault(); tentative = []; cursor = null; SFX.recall(); renderBoard(); renderRackAndActions(); }
+    else if (cursor) { cursor = null; renderBoard(); }
+    return;
+  }
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
+  if (MODAL_STACK.length > 0 || $('privacyCurtain').classList.contains('open') || !canLocalControlActiveTurn()) return;
+  if (e.key === 'Enter' && tentative.length > 0) { e.preventDefault(); commitTentativePlay(); return; }
+  if (e.key === 'Backspace' && tentative.length > 0) {
+    e.preventDefault();
+    const removed = tentative.pop();
+    cursor = { r: removed.r, c: removed.c, dir: cursor ? cursor.dir : 'H' };
+    SFX.recall(); renderBoard(); renderRackAndActions(); return;
+  }
+  if (e.key === ' ' && cursor) { e.preventDefault(); cursor.dir = cursor.dir === 'H' ? 'V' : 'H'; renderBoard(); return; }
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    if (!cursor) cursor = { r: 7, c: 7, dir: 'H' };
+    else {
+      if (e.key === 'ArrowUp') cursor.r = Math.max(0, cursor.r - 1);
+      if (e.key === 'ArrowDown') cursor.r = Math.min(14, cursor.r + 1);
+      if (e.key === 'ArrowLeft') cursor.c = Math.max(0, cursor.c - 1);
+      if (e.key === 'ArrowRight') cursor.c = Math.min(14, cursor.c + 1);
+    }
+    renderBoard(); return;
+  }
+  if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const ch = e.key.toUpperCase();
+    if (!cursor) cursor = { r: 7, c: 7, dir: 'H' };
+    if (state.board[cursor.r][cursor.c] || tentative.some(p => p.r === cursor.r && p.c === cursor.c)) advanceCursor();
+    if (!cursor) return;
+    const placedIds = new Set(tentative.map(p => p.tile.id));
+    const avail = state.players[getViewedSeatIdx()].rack.filter(t => !placedIds.has(t.id));
+    let match = avail.find(t => !t.isBlank && t.letter === ch);
+    if (!match) { const blank = avail.find(t => t.isBlank); if (blank) match = Object.assign({}, blank, { assignedLetter: ch }); }
+    if (match) { e.preventDefault(); placeTileAt(match, cursor.r, cursor.c); }
+  }
+});
+
+function renderSetupHub() {
+  document.querySelectorAll('#setupPlayerCount .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.count) === setupDraft.playerCount));
+  const list = $('setupSeatsList');
+  list.innerHTML = '';
+  for (let i = 0; i < setupDraft.playerCount; i++) {
+    const seat = setupDraft.seats[i];
+    const row = document.createElement('div');
+    row.className = 'seat-row';
+    row.innerHTML = `<span class="seat-num">${i + 1}</span><input class="text-input setup-name-inp" data-idx="${i}" maxlength="18" value="${escapeHtml(seat.name)}"><button class="btn sm setup-type-btn" data-idx="${i}" ${i === 0 ? 'disabled title="Host seat is always Human"' : ''}>${seat.isAI ? '🤖 WordBot' : '👤 Human'}</button>`;
+    list.appendChild(row);
+  }
+  const hasBot = setupDraft.seats.slice(0, setupDraft.playerCount).some(s => s.isAI);
+  const diffLabel = setupDraft.botDifficulty[0].toUpperCase() + setupDraft.botDifficulty.slice(1);
+  const timerLabel = setupDraft.turnTimerSec > 0 ? `${setupDraft.turnTimerSec / 60}m Clock` : 'Untimed';
+  $('optionsRowSub').textContent = (hasBot ? `WordBot: ${diffLabel} · ` : '') + timerLabel;
+  const info = SyncLayer.getInfo();
+  $('hostRowSub').textContent = (info.active && info.isHost) ? `Hosting Room ${info.roomId}` : 'Invite players on other devices';
+  $('optBotSection').style.display = hasBot ? '' : 'none';
+}
+
+function renderHostModal() {
+  const info = SyncLayer.getInfo();
+  if (!info.active || !info.isHost) return;
+  $('hostRoomCode').textContent = info.roomId;
+  QRGen.drawToCanvas($('hostQrCanvas'), `${location.origin}${location.pathname}#room=${info.roomId}&tok=${info.sessionToken}`);
+  $('hostQrWrap').classList.toggle('collapsed', qrCollapsed);
+  $('btnToggleQr').textContent = qrCollapsed ? 'Show QR' : 'Hide QR';
+  const players = (state && isOnline()) ? state.players : setupDraft.seats.slice(0, setupDraft.playerCount);
+  $('hostSeatsPreview').innerHTML = players.map((p, i) => {
+    const isJoined = i === 0 || Boolean(p.claimedByDeviceId);
+    const label = i === 0 ? `${p.name} (Host)` : (p.isAI ? `🤖 ${p.name}` : (isJoined ? `✓ ${p.name}` : `Open Seat ${i + 1}`));
+    return `<span class="roster-chip${isJoined ? ' joined' : ''}">${escapeHtml(label)}</span>`;
+  }).join('');
+}
+
+function startGameFromSetup() {
+  const info = SyncLayer.getInfo();
+  const seats = setupDraft.seats.slice(0, setupDraft.playerCount).map((s, idx) => {
+    const existing = (info.active && state && state.players[idx]) ? state.players[idx] : null;
+    return { name: s.name, isAI: idx === 0 ? false : s.isAI, claimedByDeviceId: info.active ? (idx === 0 ? DEVICE_ID : (existing && !s.isAI ? existing.claimedByDeviceId : null)) : (s.isAI ? null : DEVICE_ID) };
+  });
+  state = createInitialState({
+    roomId: info.active ? info.roomId : 'LOCAL', sessionToken: info.active ? info.sessionToken : 'LOCAL',
+    prevCommitSeq: (info.active && state) ? state.commitSeq : 0, seats,
+    botDifficulty: setupDraft.botDifficulty, turnTimerSec: setupDraft.turnTimerSec
+  });
+  tentative = []; selectedRackTileId = null; cursor = null; passCurtainRevealedForTurn = state.commitSeq;
+  resetCamera(); closeAllModals();
+  saveLocalState();
+  if (info.active) broadcastState(true);
+  renderAll(); showFirstTimeRulesIfNeeded(); scheduleBotIfNeeded();
+}
+
+function openSeatPicker() {
+  if (!state || !isOnline()) return;
+  const info = SyncLayer.getInfo();
+  const list = $('seatPickerList');
+  list.innerHTML = '';
+  state.players.forEach((p, idx) => {
+    const isHostSeat = idx === 0, isBot = p.isAI, takenByOther = Boolean(p.claimedByDeviceId && p.claimedByDeviceId !== DEVICE_ID), isMine = info.mySeatIdx === idx;
+    const btn = document.createElement('button');
+    btn.className = 'btn full' + (isMine ? ' primary' : '');
+    btn.disabled = (!info.isHost && isHostSeat) || isBot || takenByOther;
+    btn.textContent = `${p.name}${isHostSeat ? ' (Host)' : (isBot ? ' (Bot)' : (takenByOther ? ' (Taken)' : (isMine ? ' (You)' : ' (Open)')))}`;
+    btn.onclick = () => claimSeat(idx);
+    list.appendChild(btn);
+  });
+  if (state.players.length < 4 && !info.isHost) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn success full'; addBtn.textContent = '+ Join as New Player';
+    addBtn.onclick = () => claimSeat('NEW');
+    list.appendChild(addBtn);
+  }
+  const specBtn = document.createElement('button');
+  specBtn.className = 'btn full'; specBtn.textContent = '👀 Watch as Spectator';
+  specBtn.onclick = () => claimSeat(-1);
+  list.appendChild(specBtn);
+  openModalById('seatPickerModal');
+}
+
+function claimSeat(seatChoice) {
+  const info = SyncLayer.getInfo();
+  if (!info.active || !state) return;
+  const customName = $('guestNameInput').value.trim();
+  if (seatChoice === -1) {
+    if (info.mySeatIdx >= 0 && state.players[info.mySeatIdx] && state.players[info.mySeatIdx].claimedByDeviceId === DEVICE_ID) state.players[info.mySeatIdx].claimedByDeviceId = null;
+    SyncLayer.setMySeatIdx(-1); state.commitSeq++; broadcastState(true); closeModalById('seatPickerModal'); renderAll(); return;
+  }
+  if (seatChoice === 'NEW') {
+    if (state.players.length >= 4) return;
+    if (info.mySeatIdx >= 0 && state.players[info.mySeatIdx] && state.players[info.mySeatIdx].claimedByDeviceId === DEVICE_ID) state.players[info.mySeatIdx].claimedByDeviceId = null;
+    const newIdx = state.players.length;
+    state.players.push({ id: 'p' + newIdx, name: customName || `Player ${newIdx + 1}`, nameUpdatedAt: Date.now(), claimedByDeviceId: DEVICE_ID, isAI: false, aiOwnerDeviceId: null, rack: drawFromBag(state.tileBag, RACK_SIZE), score: 0 });
+    SyncLayer.setMySeatIdx(newIdx); state.commitSeq++; broadcastState(true); closeModalById('seatPickerModal'); renderAll(); return;
+  }
+  const target = state.players[seatChoice];
+  if (!target || target.isAI || (!info.isHost && seatChoice === 0) || (target.claimedByDeviceId && target.claimedByDeviceId !== DEVICE_ID)) return;
+  if (info.mySeatIdx >= 0 && info.mySeatIdx !== seatChoice && state.players[info.mySeatIdx] && state.players[info.mySeatIdx].claimedByDeviceId === DEVICE_ID) state.players[info.mySeatIdx].claimedByDeviceId = null;
+  target.claimedByDeviceId = DEVICE_ID;
+  if (customName) { target.name = customName; target.nameUpdatedAt = Date.now(); }
+  SyncLayer.setMySeatIdx(seatChoice); state.commitSeq++; broadcastState(true); closeModalById('seatPickerModal'); renderAll();
+}
+
+function renderJoinModal() {
+  const info = SyncLayer.getInfo();
+  $('joinDisconnectedView').style.display = info.active ? 'none' : 'flex';
+  $('joinConnectedView').style.display = info.active ? 'flex' : 'none';
+  if (info.active) {
+    $('joinedRoomCode').textContent = info.roomId;
+    $('joinedSeatsList').innerHTML = (state ? state.players : []).map((p, i) => `<span class="roster-chip${p.claimedByDeviceId ? ' joined' : ''}">${escapeHtml(p.name)}${i === info.mySeatIdx ? ' (You)' : ''}</span>`).join('');
+  }
+}
+function joinRoomByCode(code, token = null) {
+  const clean = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  if (clean.length !== 4) { showToast('Enter a 4-character Room Code'); return; }
+  stopQrScanner();
+  SyncLayer.start({ isHost: false, roomId: clean, sessionToken: token, mySeatIdx: -1 });
+  showToast(`Joining room ${clean}…`);
+  closeModalById('joinGameModal'); renderHud();
+}
+
+SyncLayer.setHandlers(
+  (pkt) => {
+    if (pkt.type === 'SYNC_REQ') { if (state && SyncLayer.getInfo().isHost) broadcastState(true); return; }
+    if (pkt.type === 'STATE_SNAPSHOT' && pkt.state) {
+      const inc = pkt.state;
+      if (state && state.roomId === inc.roomId) {
+        if (inc.commitSeq < state.commitSeq) { if (SyncLayer.getInfo().isHost) broadcastState(true); return; }
+        if (inc.commitSeq === state.commitSeq && (inc.turnSeq || 0) < (state.turnSeq || 0)) return;
+        inc.players.forEach((ip, idx) => {
+          const lp = state.players[idx];
+          if (lp && (lp.nameUpdatedAt || 0) > (ip.nameUpdatedAt || 0)) { ip.name = lp.name; ip.nameUpdatedAt = lp.nameUpdatedAt; }
+        });
+      }
+      const prevMoveSeq = state && state.lastMoveEvent ? state.lastMoveEvent.commitSeq : -1;
+      state = inc; tentative = []; selectedRackTileId = null; cursor = null;
+      const info = SyncLayer.getInfo();
+      if (info.isHost && state.players.some((p, i) => i > 0 && p.claimedByDeviceId)) qrCollapsed = true;
+      const claimedIdx = state.players.findIndex(p => p.claimedByDeviceId === DEVICE_ID);
+      if (claimedIdx >= 0) SyncLayer.setMySeatIdx(claimedIdx);
+      else if (!info.isHost && info.mySeatIdx < 0 && !$('seatPickerModal').classList.contains('open')) openSeatPicker();
+      renderAll(); renderHostModal(); renderJoinModal();
+      if (state.lastMoveEvent && state.lastMoveEvent.commitSeq !== prevMoveSeq) {
+        const ev = state.lastMoveEvent;
+        if (ev.type === 'play') { SFX.wordValid(); showToast(`${ev.playerName} played ${ev.words.join(', ')} (+${ev.points} pts)`); }
+        else if (ev.type === 'pass' || ev.type === 'timeout') showToast(`${ev.playerName} ${ev.type === 'timeout' ? 'timed out' : 'passed'}`);
+      }
+      if (state.gameStatus === 'finished' && !$('gameOverModal').classList.contains('open')) showGameOverModal(-1);
+      scheduleBotIfNeeded();
+    }
+  },
+  (st) => {
+    const relayText = st.dcCount > 0 ? `Direct P2P + ${st.bCount}/3 Relays` : (st.bCount > 0 ? `Online (${st.bCount}/3 Relays)` : 'Connecting relays…');
+    if ($('hostRelayStatus')) $('hostRelayStatus').textContent = relayText;
+    if ($('joinedRelayBadge')) $('joinedRelayBadge').textContent = relayText;
+    renderHud();
+  },
+  (leftDeviceId) => {
+    if (!state || !isOnline()) return;
+    const myIdx = SyncLayer.getInfo().mySeatIdx;
+    const leftSeat = state.players.findIndex(p => p.claimedByDeviceId === leftDeviceId);
+    if (leftSeat >= 0) {
+      const name = state.players[leftSeat].name;
+      state.players[leftSeat].claimedByDeviceId = null;
+      showToast(`${name} disconnected`);
+      if (leftSeat === 0 && !SyncLayer.getInfo().isHost) { SyncLayer.stop(false); showToast('Host left the room — switched to Local view'); }
+      else { SyncLayer.setMySeatIdx(myIdx); if (SyncLayer.getInfo().isHost) { state.commitSeq++; broadcastState(true); } }
+      renderAll(); renderHostModal(); renderJoinModal();
+    }
+  }
+);
+
+async function startQrScanner() {
+  if (!('BarcodeDetector' in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('Camera QR scan not supported on this browser — enter the 4-character Room Code.'); return;
+  }
+  try {
+    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const vid = $('qrVideo'); vid.srcObject = qrStream; await vid.play();
+    $('qrScannerWrap').classList.add('open');
+    const detector = new BarcodeDetector({ formats: ['qr_code'] });
+    const scan = async () => {
+      if (!qrStream) return;
+      try {
+        const codes = await detector.detect(vid);
+        for (const c of codes) { const parsed = parseInviteHash(c.rawValue); if (parsed) { joinRoomByCode(parsed.room, parsed.tok); return; } }
+      } catch {}
+      qrScanRaf = requestAnimationFrame(scan);
+    };
+    scan();
+  } catch { showToast('Camera permission denied — enter the 4-character Room Code.'); }
+}
+function stopQrScanner() {
+  cancelAnimationFrame(qrScanRaf);
+  if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
+  $('qrScannerWrap').classList.remove('open');
+}
+function parseInviteHash(str) {
+  if (!str) return null;
+  const m = str.match(/room=([A-Z0-9]{4})(?:&tok=([A-Za-z0-9]+))?/i);
+  if (m) return { room: m[1].toUpperCase(), tok: m[2] || null };
+  if (/^[A-Z0-9]{4}$/i.test(str.trim())) return { room: str.trim().toUpperCase(), tok: null };
+  return null;
+}
+
+function openScoreboardModal() {
+  if (!state) return;
+  $('scoreboardTbody').innerHTML = state.players.map((p, i) => `<tr><td><strong>${p.isAI ? '🤖 ' : ''}${escapeHtml(p.name)}</strong>${i === state.activePlayerIndex && state.gameStatus === 'active' ? ' ●' : ''}</td><td>${p.rack.length} tiles</td><td style="text-align:right;font-weight:800;">${p.score}</td></tr>`).join('');
+  const log = $('moveHistoryList');
+  log.innerHTML = !state.moveHistory.length
+    ? `<div style="font-size:13px;color:var(--text-muted);">No moves played yet.</div>`
+    : [...state.moveHistory].reverse().map(m => {
+        const desc = m.type === 'play' ? `<span class="move-words">${m.words.join(', ')}</span>` : (m.type === 'exchange' ? `Swapped ${m.swappedCount || ''} tiles` : (m.type === 'timeout' ? 'Timed out' : 'Passed'));
+        return `<div class="move-item"><span>#${m.turn} <strong>${escapeHtml(m.playerName)}</strong> · ${desc}</span><strong>${m.points ? '+' + m.points : '0'}</strong></div>`;
+      }).join('');
+  openModalById('scoreboardModal');
+}
+
+function openExchangeModal() {
+  if (!canLocalControlActiveTurn() || state.tileBag.length < RACK_SIZE) return;
+  tentative = []; selectedRackTileId = null; exchangeSelected.clear();
+  renderBoard(); renderRackAndActions();
+  const grid = $('exchangeRackGrid'); grid.innerHTML = '';
+  state.players[state.activePlayerIndex].rack.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'ex-tile'; d.dataset.id = t.id;
+    d.innerHTML = `<span>${t.isBlank ? '★' : t.letter}</span><span class="t-pts">${t.isBlank ? '0' : t.points}</span>`;
+    d.onclick = () => {
+      if (exchangeSelected.has(t.id)) exchangeSelected.delete(t.id); else exchangeSelected.add(t.id);
+      d.classList.toggle('picked', exchangeSelected.has(t.id));
+      $('btnConfirmSwap').disabled = exchangeSelected.size === 0;
+      $('btnConfirmSwap').textContent = exchangeSelected.size ? `Swap ${exchangeSelected.size} Tile${exchangeSelected.size > 1 ? 's' : ''}` : 'Swap Selected';
+      SFX.tap();
+    };
+    grid.appendChild(d);
+  });
+  $('btnConfirmSwap').disabled = true; $('btnConfirmSwap').textContent = 'Swap Selected';
+  openModalById('exchangeModal');
+}
+
+function showGameOverModal(finisherIdx) {
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  const winners = sorted.filter(p => p.score === sorted[0].score).map(p => p.name);
+  $('gameOverTitle').textContent = winners.length > 1 ? `🏆 Tie: ${winners.join(' & ')}` : `🏆 ${winners[0]} Wins!`;
+  $('gameOverReason').textContent = finisherIdx >= 0
+    ? `${state.players[finisherIdx].name} emptied their rack with an empty bag. Unplayed opponent tiles were transferred.`
+    : 'Six consecutive zero-score turns ended the match. Unplayed tiles were deducted.';
+  $('gameOverTbody').innerHTML = sorted.map((p, i) => `<tr><td>#${i + 1}</td><td><strong>${escapeHtml(p.name)}</strong></td><td style="text-align:right;font-weight:800;">${p.score}</td></tr>`).join('');
+  openModalById('gameOverModal');
+}
+
+function showFirstTimeRulesIfNeeded() {
+  try { if (localStorage.getItem(STORAGE_SEEN_RULES_KEY) !== '1') { localStorage.setItem(STORAGE_SEEN_RULES_KEY, '1'); openModalById('rulesModal'); } } catch {}
+}
+
+function wireEvents() {
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModalById(btn.dataset.close)));
+  document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'seatPickerModal') closeModalById(bd.id); }));
+
+  $('btnMenu').onclick = () => {
+    PWAInstall.refreshInstallState();
+    $('menuBtnResume').style.display = (state && state.gameStatus === 'active') ? '' : 'none';
+    $('menuBtnChangeSeat').style.display = isOnline() ? '' : 'none';
+    openModalById('menuModal');
+  };
+  $('syncPill').onclick = () => {
+    const info = SyncLayer.getInfo();
+    if (info.active && info.isHost) { renderHostModal(); openModalById('hostGameModal'); }
+    else { renderJoinModal(); openModalById('joinGameModal'); }
+  };
+  $('scoreStripBtn').onclick = openScoreboardModal;
+  $('btnFitBoard').onclick = () => { resetCamera(); SFX.tap(); };
+  $('btnUndo').onclick = performUndo;
+  $('btnRules').onclick = () => openModalById('rulesModal');
+  $('btnSound').onclick = () => { prefs.sound = !prefs.sound; savePrefs(); applyPrefs(); if (prefs.sound) SFX.tap(); };
+  $('btnHaptics').onclick = () => { prefs.haptics = !prefs.haptics; savePrefs(); applyPrefs(); if (prefs.haptics) SFX.tap(); };
+  $('btnOverrideTurn').onclick = () => { if (state && isOnline() && SyncLayer.getInfo().isHost) executePassForSeat(state.activePlayerIndex, 'passed (host override)'); };
+
+  $('btnRecall').onclick = () => { if (!tentative.length) return; tentative = []; selectedRackTileId = null; cursor = null; SFX.recall(); renderBoard(); renderRackAndActions(); };
+  $('btnShuffle').onclick = () => {
+    const idx = getViewedSeatIdx(); if (idx < 0) return;
+    const rack = state.players[idx].rack;
+    for (let i = rack.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = rack[i]; rack[i] = rack[j]; rack[j] = tmp; }
+    SFX.shuffle(); renderRackAndActions();
+  };
+  $('btnSwap').onclick = openExchangeModal;
+  $('btnPass').onclick = () => { if (canLocalControlActiveTurn()) executePassForSeat(state.activePlayerIndex, 'passed'); };
+  $('btnPlay').onclick = commitTentativePlay;
+  $('btnRevealRack').onclick = () => { if (state) passCurtainRevealedForTurn = state.commitSeq; $('privacyCurtain').classList.remove('open'); SFX.tap(); };
+
+  $('menuBtnResume').onclick = () => closeModalById('menuModal');
+  $('menuBtnNew').onclick = () => { closeModalById('menuModal'); renderSetupHub(); openModalById('newGameModal'); };
+  $('menuBtnJoin').onclick = () => { closeModalById('menuModal'); renderJoinModal(); openModalById('joinGameModal'); };
+  $('menuBtnScoreboard').onclick = () => { closeModalById('menuModal'); openScoreboardModal(); };
+  $('menuBtnRules').onclick = () => { closeModalById('menuModal'); openModalById('rulesModal'); };
+  $('menuBtnChangeSeat').onclick = () => { closeModalById('menuModal'); openSeatPicker(); };
+  $('menuBtnAppearance').onclick = () => { closeModalById('menuModal'); applyPrefs(); openModalById('appearanceModal'); };
+  $('menuBtnInstall').onclick = () => { closeModalById('menuModal'); PWAInstall.openModal(); };
+  $('btnTriggerNativeInstall').onclick = () => PWAInstall.triggerNative();
+
+  $('setupPlayerCount').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (!b) return; setupDraft.playerCount = Number(b.dataset.count); SFX.tap(); renderSetupHub(); });
+  $('setupSeatsList').addEventListener('input', (e) => { if (e.target.classList.contains('setup-name-inp')) setupDraft.seats[Number(e.target.dataset.idx)].name = e.target.value; });
+  $('setupSeatsList').addEventListener('click', (e) => {
+    const b = e.target.closest('.setup-type-btn'); if (!b || b.disabled) return;
+    const idx = Number(b.dataset.idx), s = setupDraft.seats[idx];
+    s.isAI = !s.isAI;
+    if (s.isAI && /^Player \d+$/.test(s.name)) s.name = `WordBot ${idx}`;
+    if (!s.isAI && /^WordBot/.test(s.name)) s.name = `Player ${idx + 1}`;
+    SFX.tap(); renderSetupHub();
+  });
+
+  $('btnOpenHostModal').onclick = () => {
+    const info = SyncLayer.getInfo();
+    if (!info.active || !info.isHost) {
+      qrCollapsed = false;
+      const rid = randCode(4), tok = randToken(16);
+      SyncLayer.start({ isHost: true, roomId: rid, sessionToken: tok, mySeatIdx: 0 });
+      const seats = setupDraft.seats.slice(0, setupDraft.playerCount).map((s, idx) => ({ name: s.name, isAI: idx === 0 ? false : s.isAI, claimedByDeviceId: idx === 0 ? DEVICE_ID : null }));
+      state = createInitialState({ roomId: rid, sessionToken: tok, seats, botDifficulty: setupDraft.botDifficulty, turnTimerSec: setupDraft.turnTimerSec });
+      broadcastState(true);
+    }
+    renderSetupHub(); renderHostModal(); openModalById('hostGameModal');
+  };
+  $('btnOpenMatchOptions').onclick = () => { renderSetupHub(); openModalById('matchOptionsModal'); };
+  $('btnStartGame').onclick = startGameFromSetup;
+
+  $('btnToggleQr').onclick = () => { qrCollapsed = !qrCollapsed; renderHostModal(); };
+  $('btnCopyRoomLink').onclick = async () => {
+    const info = SyncLayer.getInfo();
+    const url = `${location.origin}${location.pathname}#room=${info.roomId}&tok=${info.sessionToken}`;
+    try { await navigator.clipboard.writeText(url); showToast('Invite link copied!'); } catch { showToast(`Room Code: ${info.roomId}`); }
+  };
+  $('btnShareRoomLink').onclick = async () => {
+    const info = SyncLayer.getInfo();
+    const url = `${location.origin}${location.pathname}#room=${info.roomId}&tok=${info.sessionToken}`;
+    if (navigator.share) { try { await navigator.share({ title: 'Join my WordRack game', text: `Room Code: ${info.roomId}`, url }); return; } catch {} }
+    $('btnCopyRoomLink').click();
+  };
+  $('btnStopHosting').onclick = () => { SyncLayer.stop(true); renderSetupHub(); closeModalById('hostGameModal'); showToast('Stopped hosting online room'); };
+  $('btnStartRoomGame').onclick = startGameFromSetup;
+
+  const BOT_HINTS = {
+    casual: 'Casual: Everyday UK words and relaxed mid-range scores.',
+    club: 'Club: Wide UK vocabulary with balanced rack play and bonus hunting.',
+    master: 'Master: Full UK dictionary, rack-leave equity, parallel hooks & +50 bonuses.'
+  };
+  $('optBotDiff').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-btn'); if (!b) return;
+    setupDraft.botDifficulty = b.dataset.diff;
+    document.querySelectorAll('#optBotDiff .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    $('optBotHint').textContent = BOT_HINTS[setupDraft.botDifficulty];
+    renderSetupHub(); SFX.tap();
+  });
+  $('optTurnTimer').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-btn'); if (!b) return;
+    setupDraft.turnTimerSec = Number(b.dataset.sec);
+    document.querySelectorAll('#optTurnTimer .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderSetupHub(); SFX.tap();
+  });
+
+  $('btnScanQr').onclick = startQrScanner;
+  $('btnStopQr').onclick = stopQrScanner;
+  $('btnJoinRoom').onclick = () => joinRoomByCode($('joinCodeInput').value);
+  $('joinCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoomByCode($('joinCodeInput').value); });
+  $('btnShortcutHost').onclick = () => { closeModalById('joinGameModal'); renderSetupHub(); openModalById('newGameModal'); $('btnOpenHostModal').click(); };
+  $('btnJoinChangeSeat').onclick = () => { closeModalById('joinGameModal'); openSeatPicker(); };
+  $('btnJoinCopyLink').onclick = () => $('btnCopyRoomLink').click();
+  $('btnLeaveRoom').onclick = () => { SyncLayer.stop(true); closeModalById('joinGameModal'); renderHud(); showToast('Left online room'); };
+
+  $('blankAzGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.az-btn'); if (!b || !pendingBlankPlacement) return;
+    const ch = b.dataset.ch, p = pendingBlankPlacement; pendingBlankPlacement = null;
+    closeModalById('blankPickerModal');
+    if (p.editIdx >= 0 && tentative[p.editIdx]) tentative[p.editIdx].tile.assignedLetter = ch;
+    else { p.tile.assignedLetter = ch; tentative.push({ r: p.r, c: p.c, tile: p.tile }); selectedRackTileId = null; if (cursor && cursor.r === p.r && cursor.c === p.c) advanceCursor(); }
+    SFX.place(); renderBoard(); renderRackAndActions();
+  });
+  $('btnBlankReturn').onclick = () => {
+    if (pendingBlankPlacement && pendingBlankPlacement.editIdx >= 0) { tentative.splice(pendingBlankPlacement.editIdx, 1); SFX.recall(); }
+    pendingBlankPlacement = null; closeModalById('blankPickerModal'); renderBoard(); renderRackAndActions();
+  };
+  $('btnConfirmSwap').onclick = () => { closeModalById('exchangeModal'); executeExchangeForSeat(state.activePlayerIndex, Array.from(exchangeSelected)); };
+
+  $('prefModeGroup').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (!b) return; prefs.mode = b.dataset.mode; savePrefs(); applyPrefs(); SFX.tap(); });
+  $('prefPaletteGroup').addEventListener('click', (e) => { const b = e.target.closest('.swatch-btn'); if (!b) return; prefs.palette = b.dataset.palette; savePrefs(); applyPrefs(); SFX.tap(); });
+  $('prefTileGroup').addEventListener('click', (e) => { const b = e.target.closest('.swatch-btn'); if (!b) return; prefs.tileStyle = b.dataset.tile; savePrefs(); applyPrefs(); SFX.tap(); });
+  $('btnResetAppearance').onclick = () => { prefs = Object.assign({}, DEFAULT_PREFS); savePrefs(); applyPrefs(); SFX.tap(); showToast('Appearance reset to defaults'); };
+
+  $('btnPlayAgain').onclick = () => {
+    const info = SyncLayer.getInfo();
+    const seats = state.players.map(p => ({ name: p.name, isAI: p.isAI, claimedByDeviceId: p.claimedByDeviceId }));
+    state = createInitialState({
+      roomId: info.active ? info.roomId : 'LOCAL', sessionToken: info.active ? info.sessionToken : 'LOCAL',
+      prevCommitSeq: state.commitSeq, seats, botDifficulty: state.botDifficulty, turnTimerSec: state.turnTimerSec
+    });
+    tentative = []; selectedRackTileId = null; cursor = null; passCurtainRevealedForTurn = state.commitSeq;
+    closeModalById('gameOverModal'); saveLocalState();
+    if (info.active) broadcastState(true);
+    renderAll(); scheduleBotIfNeeded();
+  };
+
+  window.addEventListener('resize', fitBoardSize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitBoardSize);
+}
+
+function boot() {
+  applyPrefs();
+  PWAInstall.init();
+  buildBoardDom();
+  wireEvents();
+  if (window.WORDRACK_DICT) {
+    $('dictCountLabel').textContent = window.WORDRACK_DICT.count.toLocaleString('en-GB');
+    setTimeout(() => window.WORDRACK_DICT.warmUp(), 60);
+  }
+  fitBoardSize();
+  startTimerLoop();
+
+  const invite = parseInviteHash(location.hash);
+  if (invite) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    state = createInitialState({ roomId: invite.room, sessionToken: invite.tok || 'PENDING', seats: [{ name: 'Host', isAI: false }, { name: 'Guest', isAI: false }] });
+    renderAll(); joinRoomByCode(invite.room, invite.tok); return;
+  }
+  const savedRoom = SyncLayer.restoreSavedSession();
+  if (savedRoom && savedRoom.roomId) {
+    state = createInitialState({ roomId: savedRoom.roomId, sessionToken: savedRoom.sessionToken, seats: [{ name: 'Player 1', isAI: false }, { name: 'Player 2', isAI: false }] });
+    SyncLayer.start(savedRoom); renderAll(); return;
+  }
+  try {
+    const savedLocal = JSON.parse(localStorage.getItem(STORAGE_STATE_KEY) || 'null');
+    if (savedLocal && savedLocal.version === 2 && savedLocal.board && savedLocal.players) {
+      state = savedLocal; passCurtainRevealedForTurn = state.commitSeq; renderAll(); scheduleBotIfNeeded(); return;
+    }
+  } catch {}
+  state = createInitialState({
+    roomId: 'LOCAL', sessionToken: 'LOCAL',
+    seats: [{ name: 'You', isAI: false }, { name: 'WordBot', isAI: true }],
+    botDifficulty: 'club', turnTimerSec: 0
+  });
+  passCurtainRevealedForTurn = state.commitSeq;
+  saveLocalState(); renderAll(); showFirstTimeRulesIfNeeded();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
