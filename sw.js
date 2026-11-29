@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wordrack-pwa-v1.0.1';
+const CACHE_NAME = 'wordrack-pwa-v1.0.2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

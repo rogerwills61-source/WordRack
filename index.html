@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <style>
 /* =========================================================
-   WordRack v1.0.0 — Theme Variables & Solid Opaque Surfaces
+   WordRack v1.0.2 — Theme Variables & Solid Opaque Surfaces
    ========================================================= */
 :root {
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -408,21 +408,28 @@ html, body {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
+  gap: 5px;
+  padding: 2px 8px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
   background: var(--bg-surface-2);
   border: 1px solid transparent;
   white-space: nowrap;
+  min-width: 0;
 }
 .score-chip.active-turn {
   border-color: var(--accent);
   background: var(--bg-surface-2);
   color: var(--accent);
 }
-.score-chip .sc-pts { font-weight: 800; }
+.score-chip .sc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.score-chip .sc-pts { font-weight: 800; flex-shrink: 0; }
 
 #bagBadge {
   flex: 0 0 auto;
@@ -1129,6 +1136,32 @@ html, body {
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Mobile Portrait 2-Row HUD: Full-Width Unobstructed Score Strip on Row 2 */
+@media (max-width: 680px) {
+  :root { --hud-h: 84px; }
+  #topHud {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    row-gap: 5px;
+    column-gap: 5px;
+    padding: 6px 8px;
+  }
+  #bagBadge { margin-left: auto; }
+  #scoreStripBtn {
+    order: 20;
+    flex: 1 0 100%;
+    width: 100%;
+    height: 32px;
+    padding: 0 6px;
+    justify-content: space-between;
+  }
+  #scoreStripBtn .score-chip {
+    flex: 1 1 0;
+    justify-content: space-between;
+    padding: 3px 8px;
+  }
+}
+
 /* Desktop Landscape Comfort */
 @media (min-width: 760px) {
   #topHud { padding: 0 14px; gap: 8px; }
@@ -1136,10 +1169,14 @@ html, body {
   .cell { font-size: 10px; }
 }
 @media (max-width: 400px) {
-  #topHud { gap: 4px; padding: 0 5px; }
-  .hud-btn { height: 32px; min-width: 30px; padding: 0 6px; font-size: 13px; }
-  .hud-btn.icon-only { width: 30px; }
+  #topHud { column-gap: 3px; padding: 5px 6px; }
+  .hud-btn { height: 30px; min-width: 28px; padding: 0 5px; font-size: 12px; }
+  .hud-btn.icon-only { width: 28px; font-size: 13px; }
+  #syncPill { font-size: 11px; padding: 0 6px; max-width: 82px; }
   #bagBadge { font-size: 11px; padding: 3px 5px; }
+  #timerPill { font-size: 11px; padding: 3px 6px; }
+  #scoreStripBtn { height: 30px; gap: 4px; }
+  #scoreStripBtn .score-chip { font-size: 11px; padding: 2px 6px; }
   #actionRow { gap: 4px; }
   .act-btn { font-size: 11px; height: 36px; padding: 0 4px; }
 }
@@ -1216,7 +1253,7 @@ html, body {
         <button id="menuBtnAppearance" class="menu-item"><span>🎨 Appearance</span><span>›</span></button>
         <button id="menuBtnInstall" class="menu-item"><span>📲 Install App</span><span>›</span></button>
       </div>
-      <div class="menu-footer-ver">WordRack v1.0.0 · Offline UK English Dictionary (<span id="dictCountLabel">48,625</span> words)</div>
+      <div class="menu-footer-ver">WordRack v1.0.2 · Offline UK English Dictionary (<span id="dictCountLabel">48,625</span> words)</div>
     </div>
   </div>
 </div>
@@ -1556,7 +1593,7 @@ html, body {
 (() => {
 'use strict';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.2';
 const BOARD_SIZE = 15;
 const RACK_SIZE = 7;
 const BINGO_BONUS = 50;
@@ -2951,7 +2988,7 @@ function renderHud() {
   $('syncDot').className = info.active ? 'sync-dot online' : 'sync-dot';
   $('scoreStripBtn').innerHTML = state.players.map((p, i) => {
     const act = (i === state.activePlayerIndex && state.gameStatus === 'active') ? ' active-turn' : '';
-    return `<span class="score-chip${act}">${p.isAI ? '🤖' : ''}${escapeHtml(p.name)} <span class="sc-pts">${p.score}</span></span>`;
+    return `<span class="score-chip${act}"><span class="sc-name">${p.isAI ? '🤖 ' : ''}${escapeHtml(p.name)}</span><span class="sc-pts">${p.score}</span></span>`;
   }).join('');
   $('bagBadge').textContent = `Bag: ${state.tileBag.length}`;
   $('btnUndo').disabled = !canLocalUndo();
